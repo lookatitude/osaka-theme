@@ -1,6 +1,6 @@
 # delta — Osaka Night
 
-delta uses **bat**’s **Osaka** syntax theme — install bat assets first (`./install.sh -c bat`).
+delta uses **bat**’s **Osaka** syntax theme — install bat assets first (`./install.sh -c bat`), then run **`bat cache --build`** so `syntax-theme = Osaka` resolves.
 
 After `./install.sh -c delta`, enable the feature bundle:
 

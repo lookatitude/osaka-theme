@@ -391,7 +391,7 @@ if should_install bat; then
   print_info "Installing bat theme..."
   if [[ -f "$SCRIPT_DIR/cli-themes/bat/themes/Osaka.tmTheme" ]]; then
     cp "$SCRIPT_DIR/cli-themes/bat/themes/Osaka.tmTheme" "$HOME/.config/bat/themes/"
-    print_status "bat Osaka.tmTheme → --theme=Osaka in bat config"
+    print_status "bat Osaka.tmTheme → run: bat cache --build   then set --theme=Osaka in bat config"
   else
     print_error "bat theme not found"
   fi

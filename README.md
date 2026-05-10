@@ -167,6 +167,10 @@ fc-list | grep -i "fira\|meslo"
 
 Verify paths, restart the terminal, and check config syntax for your app version.
 
+### bat shows “Unknown theme 'Osaka'”
+
+Run **`bat cache --build`** after installing `~/.config/bat/themes/Osaka.tmTheme`, then `bat --list-themes` should list **Osaka** (see [`cli-themes/bat/README.md`](cli-themes/bat/README.md)).
+
 ## Package structure
 
 ```

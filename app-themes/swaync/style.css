@@ -16,7 +16,8 @@
 @define-color error         #ef4444;
 
 .control-center {
-    background: alpha(@bg_dark, 0.96);
+    /* rgba avoids alpha() quirks on some GTK/CSS stacks */
+    background: rgba(10, 26, 15, 0.96);
     border: 1px solid @emerald;
     border-radius: 16px;
     padding: 12px;
@@ -34,12 +35,12 @@
 
 .notification-row:focus,
 .notification-row:hover {
-    background: alpha(@emerald, 0.12);
+    background: rgba(45, 212, 191, 0.12);
 }
 
 .notification-background {
     background: @surface;
-    border: 1px solid alpha(@teal, 0.35);
+    border: 1px solid rgba(20, 184, 166, 0.35);
     border-radius: 12px;
     padding: 10px;
     margin: 6px 4px;
