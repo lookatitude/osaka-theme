@@ -4,3 +4,13 @@ Thumbs.db
 *.swp
 *.tmp
 .cache/
+.env
+.env.*
+
+# Editor / IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# Fonts are not tracked — install from Nerd Fonts or a GitHub Release bundle (see README).
+/fonts/

@@ -376,6 +376,16 @@ let g:osaka_colors = {
 
 ---
 
+## Adding a new port
+
+When adding a terminal, editor, or other theme file to this project:
+
+1. Follow [**docs/REPOSITORY_LAYOUT.md**](REPOSITORY_LAYOUT.md) for paths and naming.
+2. Use the hex values in **this document**; prefer **Background Neutral** (`#0a0a0a`) for terminal content areas unless you intentionally mirror GTK chrome (**Background Dark** `#0a1a0f`, **Background** `#152520`).
+3. Document activation in the root **README.md**.
+
+---
+
 ## Usage Notes
 
 ### Design Philosophy

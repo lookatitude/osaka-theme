@@ -1,48 +1,58 @@
 # Osaka Theme Package
 
-A complete theme package for GNOME desktop environments, featuring a minimalist dark green color palette inspired by a traditional Japanese street scene at night.
+A complete theme package for GNOME and compatible environments, with a minimalist dark green palette inspired by a traditional Japanese street scene at night.
 
 ## Contents
 
-This package includes:
+- **GNOME / GTK** — GTK 2/3/4, GNOME Shell, Metacity, Cinnamon, Xfwm assets (`Osaka-Green-Dark-Compact`)
+- **Terminal themes** — [Ghostty](https://ghostty.org/), [Alacritty](https://github.com/alacritty/alacritty), [Oh My Posh](https://ohmyposh.dev/)
+- **Wallpapers** — Osaka-themed background(s)
+- **Documentation** — Color reference in [`docs/osaka-palette.md`](docs/osaka-palette.md), layout in [`docs/REPOSITORY_LAYOUT.md`](docs/REPOSITORY_LAYOUT.md)
 
-- **GNOME Theme**: Complete GTK 2/3/4 theme with GNOME Shell support
-- **Terminal Themes**: Configurations for Ghostty, Alacritty, and Oh-My-Posh
-- **Fonts**: FiraCode Nerd Font and MesloLGS Nerd Font Mono
-- **Wallpapers**: Osaka-themed wallpapers
-- **Documentation**: Complete color palette reference
+**Not bundled in git:** font files (see [Fonts](#fonts)). **Optional peers:** the GTK theme’s [`index.theme`](themes/gnome/Osaka-Green-Dark-Compact/index.theme) references **Tela-circle-dark** (icons) and **Vimix-dark** (cursors). Install those separately if you want the suggested look; Osaka does not ship them.
 
-## Development & GitHub
+**GDM / login screen:** not automated yet — see [`docs/gdm.md`](docs/gdm.md).
 
-To iterate on the theme locally, sync to `~/.themes`, and publish to GitHub, see **[DEVELOPMENT.md](DEVELOPMENT.md)** (`scripts/dev-sync.sh`, reload workflow, and repo sizing notes for bundled fonts).
+## Development & contributing
+
+- **[DEVELOPMENT.md](DEVELOPMENT.md)** — Edit loop, `dev-sync.sh`, GitHub / fonts notes  
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** — How to contribute and add new ports  
+- **[docs/REPOSITORY_LAYOUT.md](docs/REPOSITORY_LAYOUT.md)** — Folder conventions  
 
 ## Installation
 
-### Quick Install
+### Quick install
 
-1. Extract the package:
-   ```bash
-   tar -xzf osaka-theme.tar.gz
-   cd osaka-theme
-   ```
+```bash
+git clone https://github.com/<you>/osaka-theme.git
+cd osaka-theme
+chmod +x install.sh
+./install.sh
+```
 
-2. Run the installation script:
-   ```bash
-   ./install.sh
-   ```
+### Install selected components
 
-The script will automatically:
-- Install the GNOME theme to `~/.themes/` or `~/.local/share/themes/`
-- Install terminal themes to their respective config directories
-- Install fonts to `~/.local/share/fonts/` and refresh the font cache
-- Install wallpapers to `~/.local/share/backgrounds/` and `~/Pictures/wallpapers/`
-- Copy documentation to `~/.local/share/osaka-theme/`
+```bash
+./install.sh -c gnome,ghostty
+COMPONENTS=wallpapers,docs ./install.sh
+INSTALL_FONTS=0 ./install.sh          # never copy fonts (e.g. Nerd Fonts already installed)
+```
 
-### Manual Installation
+See `./install.sh --help` for `COMPONENTS`, `INSTALL_FONTS`, and labels like `terminals` (Ghostty + Alacritty + Oh My Posh).
 
-If you prefer to install components manually:
+The script installs to **user directories only** (never run as root): themes under `~/.themes` or `~/.local/share/themes`, terminal configs under `~/.config/…`, wallpapers and docs as described in `--help`.
 
-#### GNOME Theme
+### Fonts
+
+This repository **does not track** `fonts/` (clone size and licensing). Recommended:
+
+1. Install [Nerd Fonts](https://www.nerdfonts.com/) (e.g. Fira Code, Meslo LGS) via your package manager or upstream archives, **or**
+2. Keep a local `fonts/` directory next to the repo and run `./install.sh` with `INSTALL_FONTS=auto` (default): fonts copy only if `fonts/` exists, **or**
+3. Use a **GitHub Release** asset that bundles fonts, if you publish one.
+
+### Manual installation
+
+#### GNOME theme
 
 ```bash
 cp -r themes/gnome/Osaka-Green-Dark-Compact ~/.themes/
@@ -50,189 +60,120 @@ cp -r themes/gnome/Osaka-Green-Dark-Compact ~/.themes/
 cp -r themes/gnome/Osaka-Green-Dark-Compact ~/.local/share/themes/
 ```
 
-#### Terminal Themes
+#### Terminal themes
 
 **Ghostty:**
+
 ```bash
 mkdir -p ~/.config/ghostty/themes
 cp terminal-themes/ghostty/osaka ~/.config/ghostty/themes/
-# Add to ~/.config/ghostty/config: theme = osaka
+# In ~/.config/ghostty/config: theme = osaka
 ```
 
 **Alacritty:**
+
 ```bash
 cp terminal-themes/alacritty/osaka.toml ~/.config/alacritty/
-# Import in your alacritty config
+# Import in alacritty.toml — see Alacritty docs
 ```
 
-**Oh-My-Posh:**
+**Oh My Posh:**
+
 ```bash
 cp terminal-themes/oh-my-posh/osaka.omp.json ~/.config/oh-my-posh/
-# Use: oh-my-posh init zsh --config ~/.config/oh-my-posh/osaka.omp.json
-```
-
-#### Fonts
-
-```bash
-# FiraCode Nerd Font
-cp fonts/fira-code/*.ttf ~/.local/share/fonts/
-
-# MesloLGS Nerd Font
-cp -r fonts/meslolgs/MesloLGS\ Nerd\ Font\ Mono ~/.local/share/fonts/
-
-# Refresh font cache
-fc-cache -fv ~/.local/share/fonts
+eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/osaka.omp.json)"
 ```
 
 #### Wallpapers
 
 ```bash
 cp wallpapers/osaka-jade-bg-2.jpg ~/.local/share/backgrounds/
-cp wallpapers/osaka-jade-bg-2.jpg ~/Pictures/wallpapers/
 ```
 
 ## Activation
 
-### GNOME Theme
+### GNOME
 
-**Using GNOME Tweaks:**
-1. Install GNOME Tweaks: `sudo apt install gnome-tweaks` (or equivalent)
-2. Open GNOME Tweaks
-3. Go to **Appearance** > **Themes** > **Applications**
-4. Select **Osaka-Green-Dark-Compact**
+**GNOME Tweaks:** Appearance → Themes → Applications → **Osaka-Green-Dark-Compact**
 
-**Using Command Line:**
+**Command line:**
+
 ```bash
-# GTK Theme
 gsettings set org.gnome.desktop.interface gtk-theme 'Osaka-Green-Dark-Compact'
-
-# GNOME Shell Theme (if applicable)
-gsettings set org.gnome.shell.extensions.user-theme name 'Osaka-Green-Dark-Compact'
+gsettings set org.gnome.shell.extensions.user-theme name 'Osaka-Green-Dark-Compact'   # requires User Themes extension
 ```
 
 ### Wallpaper
 
-**Using GUI:**
-- Right-click on desktop > **Change Background**
-- Navigate to `~/.local/share/backgrounds/osaka-jade-bg-2.jpg`
-
-**Using Command Line:**
 ```bash
 gsettings set org.gnome.desktop.background picture-uri "file://$HOME/.local/share/backgrounds/osaka-jade-bg-2.jpg"
 ```
 
-### Terminal Themes
+### Terminals
 
-**Ghostty:**
-Add to `~/.config/ghostty/config`:
-```
-theme = osaka
-```
+- **Ghostty:** `theme = osaka` in config  
+- **Alacritty:** `import` the installed `osaka.toml`  
+- **Oh My Posh:** point `init` at `osaka.omp.json`  
 
-**Alacritty:**
-Import in your `~/.config/alacritty/alacritty.toml`:
-```toml
-import = ["~/.config/alacritty/osaka.toml"]
-```
+## Color palette
 
-**Oh-My-Posh:**
-Add to your shell config (e.g., `~/.zshrc`):
-```bash
-eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/osaka.omp.json)"
-```
-
-## Color Palette
-
-The Osaka theme uses a minimalist dark green color palette. See `docs/osaka-palette.md` for complete color definitions and usage guidelines.
-
-### Key Colors
-
-- **Background Dark**: `#0a1a0f` - Main backgrounds
-- **Foreground Bright**: `#8fd4b4` - Primary text
-- **Emerald**: `#2dd4bf` - Primary accent
-- **Jade**: `#10b981` - Secondary accent
-- **Lantern**: `#f59e0b` - Warm highlight
+See **[docs/osaka-palette.md](docs/osaka-palette.md)**. Terminals use **Background Neutral** (`#0a0a0a`) for panes by design; green-tinted **Background Dark** (`#0a1a0f`) is used for broader UI (GTK, wallpapers).
 
 ## Requirements
 
-- GNOME desktop environment (or compatible GTK-based desktop)
-- Terminal applications: Ghostty, Alacritty, or Oh-My-Posh (optional)
-- Font cache utility: `fc-cache` (usually included with fontconfig)
+- GNOME or another GTK-based desktop for the full GTK theme  
+- Optional: Ghostty, Alacritty, Oh My Posh  
+- `fc-cache` if installing fonts locally  
 
 ## Troubleshooting
 
-### Theme not appearing in GNOME Tweaks
+### Theme not appearing in Tweaks
 
-1. Ensure the theme is in the correct location:
-   - `~/.themes/` (user themes)
-   - `~/.local/share/themes/` (user themes, alternative)
-   - `/usr/share/themes/` (system themes, requires root)
+Confirm the theme directory exists, permissions are readable, and Tweaks was restarted. Try toggling the GTK theme or re-logging.
 
-2. Restart GNOME Tweaks or log out and back in
+### Fonts not listed
 
-3. Check theme permissions:
-   ```bash
-   ls -la ~/.themes/Osaka-Green-Dark-Compact
-   ```
+```bash
+fc-cache -fv ~/.local/share/fonts
+fc-list | grep -i "fira\|meslo"
+```
 
-### Fonts not appearing
+### Terminal themes
 
-1. Refresh the font cache:
-   ```bash
-   fc-cache -fv ~/.local/share/fonts
-   ```
+Verify paths, restart the terminal, and check config syntax for your app version.
 
-2. Restart applications to see new fonts
-
-3. Verify fonts are installed:
-   ```bash
-   fc-list | grep -i "fira\|meslo"
-   ```
-
-### Terminal themes not working
-
-1. Ensure config files are in the correct locations
-2. Check file permissions
-3. Restart terminal applications
-4. Verify syntax in config files
-
-## Package Structure
+## Package structure
 
 ```
 osaka-theme/
-├── install.sh              # Installation script
-├── README.md               # This file
+├── LICENSE                  # GNU GPLv3 (full text)
+├── NOTICE                   # Third-party / upstream credits
+├── install.sh
+├── README.md
 ├── themes/
-│   └── gnome/
-│       └── Osaka-Green-Dark-Compact/
+│   ├── gnome/Osaka-Green-Dark-Compact/
+│   └── gdm/                 # reserved — see docs/gdm.md
 ├── terminal-themes/
-│   ├── ghostty/
-│   │   └── osaka
-│   ├── alacritty/
-│   │   └── osaka.toml
-│   └── oh-my-posh/
-│       └── osaka.omp.json
+│   ├── ghostty/osaka
+│   ├── alacritty/osaka.toml
+│   └── oh-my-posh/osaka.omp.json
 ├── wallpapers/
-│   └── osaka-jade-bg-2.jpg
-├── fonts/
-│   ├── fira-code/
-│   └── meslolgs/
-└── docs/
-    └── osaka-palette.md
+├── docs/
+│   ├── osaka-palette.md
+│   ├── REPOSITORY_LAYOUT.md
+│   └── gdm.md
+└── scripts/dev-sync.sh
 ```
+
+(`fonts/` may exist locally; it is ignored by git.)
 
 ## License
 
-Please refer to the individual component licenses:
-- GNOME theme: Check `themes/gnome/Osaka-Green-Dark-Compact/COPYING`
-- Fonts: Check respective font licenses
-- Terminal themes: See individual theme files
-
-## Support
-
-For issues, questions, or contributions, please refer to the documentation in `docs/osaka-palette.md` for color reference and theme details.
+- **Repository:** GNU General Public License v3 — see [LICENSE](LICENSE).  
+- **GTK theme package:** also [themes/gnome/Osaka-Green-Dark-Compact/COPYING](themes/gnome/Osaka-Green-Dark-Compact/COPYING).  
+- **Upstream lineage:** Orchis / Omarchy — see [NOTICE](NOTICE).  
+- **Fonts** from Nerd Fonts or vendors: their respective licenses when installed separately.
 
 ## Credits
 
-Osaka theme inspired by traditional Japanese street scenes at night, featuring glowing wisteria and warm lantern light.
-
+Osaka draws inspiration from traditional Japanese street scenes at night — glowing wisteria and warm lantern light. GTK theme lineage: Orchis / Omarchy (see NOTICE).

@@ -10,9 +10,9 @@
 
 ## Optimize / tighten the theme
 
-1. **Palette vs. Shell panel** — `docs/osaka-palette.md` uses forest greens (`#0a1a0f`, `#152520`, …) but `gnome-shell.css` still uses generic neutrals in places (e.g. `#panel` uses `rgba(0, 0, 0, 0.65)`, panel corners `#212121`). Replacing those with palette-based rgba values improves consistency and pairs better with wallpapers.
-2. **Accent drift** — Focus/highlight greens like `#66BB6A` are Material-style; consider mapping accents to **Emerald / Jade** from the palette for a single visual story.
-3. **Blur My Shell** — Semi-transparent panel backgrounds interact badly with panel blur on GNOME 50+. Either keep panel blur off for this theme (`blur-my-shell` panel blur `false`) or raise panel opacity so the seam is less visible.
+1. **Palette vs. Shell panel** — The Shell top bar uses palette-aligned RGBA (`rgba(10, 26, 15, …)` / `#152520`-family corners). When changing wallpaper intensity, tweak panel alpha if contrast feels off.
+2. **Accents** — Primary Shell accents map to **Emerald** (`#2dd4bf`) from `docs/osaka-palette.md`; keep new widgets on that story where contrast allows.
+3. **Blur My Shell** — Semi-transparent panel backgrounds interact badly with panel blur on GNOME 50+. Prefer turning **panel blur off** for this theme (`blur-my-shell` → panel blur `false`), or raise panel opacity so the seam is less visible.
 4. **Regeneration** — If you ever rebuild from Orchis/Omarchy upstream, keep a **patch file** or fork notes so your Osaka edits are reproducible; the checked-in CSS will be overwritten by a full upstream sync.
 
 ## Edit → test loop
@@ -50,18 +50,15 @@ git branch -M main
 git push -u origin main
 ```
 
-### Large files (~241 MB fonts)
+### Fonts (current policy)
 
-Bundling `fonts/` makes clones slow and can hit GitHub limits without **Git LFS**. Options:
+**`fonts/` is gitignored.** Clones stay small; users install [Nerd Fonts](https://www.nerdfonts.com/) themselves or unpack an optional release tarball that includes fonts. Locally you can keep a `fonts/` tree for `./install.sh`; `INSTALL_FONTS=auto` copies fonts only when that directory exists.
 
-- **Ship fonts via Git LFS** (track `fonts/**`), or  
-- **Omit `fonts/` from git** — add `fonts/` to `.gitignore`, document in README that users install [Nerd Fonts](https://www.nerdfonts.com/) separately, or attach a release `.tar.gz` with fonts under GitHub Releases.
-
-Pick one strategy before the first `git push`.
+Alternatives if you fork this repo: Git LFS for `fonts/**`, or attach fonts only to **GitHub Releases**.
 
 ## Full install on another machine
 
-Clone the repo, then either `./install.sh` or sync only the GNOME theme:
+Clone the repo, then either `./install.sh`, `./install.sh -c gnome`, or sync only the GNOME theme:
 
 ```bash
 cp -r themes/gnome/Osaka-Green-Dark-Compact ~/.themes/

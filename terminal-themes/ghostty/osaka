@@ -1,7 +1,7 @@
 # Osaka Night Color Scheme for Ghostty
 # A minimalist dark green color palette inspired by a traditional Japanese street scene at night
 
-# Background and Foreground
+# Background and Foreground (Background Neutral #0a0a0a — see docs/osaka-palette.md)
 background = 0a0a0a
 foreground = 8fd4b4
 

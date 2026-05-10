@@ -1,0 +1,32 @@
+name: Bug report
+description: Problem with the Osaka theme package
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Include your environment so we can reproduce the issue.
+  - type: input
+    id: gnome
+    attributes:
+      label: GNOME / desktop version
+      description: e.g. GNOME 47, KDE (GTK theme only), etc.
+  - type: dropdown
+    id: session
+    attributes:
+      label: Session
+      options:
+        - Wayland
+        - X11
+        - Unsure
+  - type: textarea
+    id: extensions
+    attributes:
+      label: Relevant extensions
+      description: User Themes, Blur My Shell, Dash to Dock, etc.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce and what you expected.
+    validations:
+      required: true

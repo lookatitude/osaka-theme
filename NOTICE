@@ -1,0 +1,26 @@
+Osaka Theme Package — third-party notices
+==========================================
+
+GTK / GNOME Shell theme (themes/gnome/Osaka-Green-Dark-Compact/)
+----------------------------------------------------------------
+Derived from themes based on Orchis and Omarchy, substantially restyled
+for the Osaka Night palette. See themes/gnome/Osaka-Green-Dark-Compact/COPYING
+(GNU GPLv3).
+
+Fonts (not shipped in this git repository)
+-----------------------------------------
+Recommended fonts (Fira Code Nerd Font, Meslo LGS Nerd Font, etc.) are
+distributed by the Nerd Fonts project under their respective licenses.
+Install fonts from https://www.nerdfonts.com/ or use a release bundle if
+provided separately.
+
+Terminal theme snippets (terminal-themes/)
+------------------------------------------
+Configuration files in this repository are original Osaka palette ports;
+use and redistribute them under the same license as the repository unless
+a file states otherwise.
+
+Wallpapers
+----------
+Bundled wallpapers are part of this theme package; refer to README for
+attribution if listed there.
