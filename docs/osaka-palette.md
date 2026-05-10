@@ -380,9 +380,11 @@ let g:osaka_colors = {
 
 When adding a terminal, editor, or other theme file to this project:
 
-1. Follow [**docs/REPOSITORY_LAYOUT.md**](REPOSITORY_LAYOUT.md) for paths and naming.
+1. Follow [**docs/REPOSITORY_LAYOUT.md**](REPOSITORY_LAYOUT.md) for paths and naming (`terminal-themes/`, `app-themes/`, `cli-themes/`, `editor-themes/`, `vscode-themes/`).
 2. Use the hex values in **this document**; prefer **Background Neutral** (`#0a0a0a`) for terminal content areas unless you intentionally mirror GTK chrome (**Background Dark** `#0a1a0f`, **Background** `#152520`).
-3. Document activation in the root **README.md**.
+3. Document activation in the root **README.md** and extend **`install.sh`** if the component should install with `all` or `rice`.
+
+Shipped ports include: Ghostty, Alacritty, Kitty, Oh My Posh, Waybar, Rofi, Dunst, SwayNC, wlogout, btop, fastfetch, bat, delta, Neovim, VS Code/Cursor.
 
 ---
 

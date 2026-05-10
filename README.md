@@ -5,9 +5,12 @@ A complete theme package for GNOME and compatible environments, with a minimalis
 ## Contents
 
 - **GNOME / GTK** — GTK 2/3/4, GNOME Shell, Metacity, Cinnamon, Xfwm assets (`Osaka-Green-Dark-Compact`)
-- **Terminal themes** — [Ghostty](https://ghostty.org/), [Alacritty](https://github.com/alacritty/alacritty), [Oh My Posh](https://ohmyposh.dev/)
+- **Terminals** — [Ghostty](https://ghostty.org/), [Alacritty](https://github.com/alacritty/alacritty), [Kitty](https://sw.kovidgoyal.net/kitty/), [Oh My Posh](https://ohmyposh.dev/)
+- **Wayland / tiling stack** — [Waybar](https://github.com/Alexays/Waybar), [Rofi](https://github.com/davatorium/rofi) (Wayland build), [Dunst](https://dunst-project.org/), [SwayNC](https://github.com/ErikReider/SwayNotificationCenter), [wlogout](https://github.com/ArtsyMacaw/wlogout)
+- **CLI** — [btop](https://github.com/aristocratos/btop), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [bat](https://github.com/sharkdp/bat), [delta](https://github.com/dandavison/delta)
+- **Editors** — [Neovim](https://neovim.io/) colorscheme, [VS Code](https://code.visualstudio.com/) / [Cursor](https://cursor.com/) color theme (local extension folder)
 - **Wallpapers** — Osaka-themed background(s)
-- **Documentation** — Color reference in [`docs/osaka-palette.md`](docs/osaka-palette.md), layout in [`docs/REPOSITORY_LAYOUT.md`](docs/REPOSITORY_LAYOUT.md)
+- **Documentation** — [`docs/osaka-palette.md`](docs/osaka-palette.md), [`docs/REPOSITORY_LAYOUT.md`](docs/REPOSITORY_LAYOUT.md)
 
 **Not bundled in git:** font files (see [Fonts](#fonts)). **Optional peers:** the GTK theme’s [`index.theme`](themes/gnome/Osaka-Green-Dark-Compact/index.theme) references **Tela-circle-dark** (icons) and **Vimix-dark** (cursors). Install those separately if you want the suggested look; Osaka does not ship them.
 
@@ -38,9 +41,17 @@ COMPONENTS=wallpapers,docs ./install.sh
 INSTALL_FONTS=0 ./install.sh          # never copy fonts (e.g. Nerd Fonts already installed)
 ```
 
-See `./install.sh --help` for `COMPONENTS`, `INSTALL_FONTS`, and labels like `terminals` (Ghostty + Alacritty + Oh My Posh).
+See `./install.sh --help` for `COMPONENTS`, `INSTALL_FONTS`, and shortcuts:
 
-The script installs to **user directories only** (never run as root): themes under `~/.themes` or `~/.local/share/themes`, terminal configs under `~/.config/…`, wallpapers and docs as described in `--help`.
+- **`terminals`** — Ghostty + Alacritty + Oh My Posh  
+- **`rice`** (aliases **`hypr`**, **`wayland`**) — Kitty, Waybar, Rofi, Dunst, SwayNC, wlogout, btop, fastfetch, bat, delta, Neovim, VS Code/Cursor extension  
+
+The script installs to **user directories only** (never run as root): GTK themes, everything under `~/.config/…`, wallpapers, docs, and optional VS Code/Cursor extension folders as described in `--help`.
+
+```bash
+./install.sh -c rice              # Hyprland-oriented bundle only
+./install.sh                      # full package (GNOME + terminals + rice-style extras + fonts if present + wallpapers + docs)
+```
 
 ### Fonts
 
@@ -113,7 +124,21 @@ gsettings set org.gnome.desktop.background picture-uri "file://$HOME/.local/shar
 
 - **Ghostty:** `theme = osaka` in config  
 - **Alacritty:** `import` the installed `osaka.toml`  
+- **Kitty:** `include osaka.conf` in `kitty.conf` (see [`terminal-themes/kitty/README.md`](terminal-themes/kitty/README.md))  
 - **Oh My Posh:** point `init` at `osaka.omp.json`  
+
+### Wayland stack (after `./install.sh -c rice` or selecting individual apps)
+
+Point each program at the files under `~/.config/…` (see `app-themes/*/README.md` for details): **Waybar** `style.css`, **Rofi** `osaka.rasi`, **Dunst** `dunstrc`, **SwayNC** `style.css`, **wlogout** `style.css` + `layout`.
+
+### CLI & editors
+
+- **btop:** `color_theme = osaka` in `btop.conf`  
+- **fastfetch:** `fastfetch --config ~/.config/fastfetch/osaka.jsonc`  
+- **bat:** `--theme=Osaka` (theme file installed by `./install.sh -c bat`)  
+- **delta:** include `~/.config/osaka-theme/delta-osaka.gitconfig` and set `delta.features` — see [`cli-themes/delta/README.md`](cli-themes/delta/README.md)  
+- **Neovim:** `colorscheme osaka`  
+- **VS Code / Cursor:** reload window, then choose **Osaka Night** (extension copied to `extensions/osaka-night` when those dirs exist)  
 
 ## Color palette
 
@@ -121,9 +146,9 @@ See **[docs/osaka-palette.md](docs/osaka-palette.md)**. Terminals use **Backgrou
 
 ## Requirements
 
-- GNOME or another GTK-based desktop for the full GTK theme  
-- Optional: Ghostty, Alacritty, Oh My Posh  
-- `fc-cache` if installing fonts locally  
+- **GTK:** GNOME or another GTK-based desktop for the full GTK theme  
+- **Optional:** any of Ghostty, Kitty, Alacritty, Waybar, Rofi, Dunst, SwayNC, wlogout, btop, fastfetch, bat, delta, Neovim, VS Code/Cursor — install only what you use (`./install.sh -c …`).  
+- **`fc-cache`** if installing fonts locally  
 
 ## Troubleshooting
 
@@ -146,22 +171,18 @@ Verify paths, restart the terminal, and check config syntax for your app version
 
 ```
 osaka-theme/
-├── LICENSE                  # GNU GPLv3 (full text)
-├── NOTICE                   # Third-party / upstream credits
+├── LICENSE
+├── NOTICE
 ├── install.sh
 ├── README.md
-├── themes/
-│   ├── gnome/Osaka-Green-Dark-Compact/
-│   └── gdm/                 # reserved — see docs/gdm.md
-├── terminal-themes/
-│   ├── ghostty/osaka
-│   ├── alacritty/osaka.toml
-│   └── oh-my-posh/osaka.omp.json
+├── themes/gnome/…, themes/gdm/
+├── terminal-themes/        # ghostty, alacritty, kitty, oh-my-posh
+├── app-themes/             # waybar, rofi, dunst, swaync, wlogout
+├── cli-themes/             # btop, fastfetch, bat, delta
+├── editor-themes/nvim/     # colors/osaka.lua
+├── vscode-themes/osaka-night/
 ├── wallpapers/
 ├── docs/
-│   ├── osaka-palette.md
-│   ├── REPOSITORY_LAYOUT.md
-│   └── gdm.md
 └── scripts/dev-sync.sh
 ```
 

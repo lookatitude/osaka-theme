@@ -1,0 +1,25 @@
+{
+  "name": "osaka-night",
+  "displayName": "Osaka Night",
+  "description": "Dark forest green theme aligned with the Osaka GTK/palette package.",
+  "version": "0.1.0",
+  "publisher": "osaka-theme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/osaka-theme"
+  },
+  "license": "GPL-3.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Osaka Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/osaka-night-color-theme.json"
+      }
+    ]
+  }
+}

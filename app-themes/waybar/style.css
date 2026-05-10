@@ -1,0 +1,115 @@
+/* Osaka Night — Waybar
+ * Palette: docs/osaka-palette.md
+ * Merge into your config: "style": "~/.config/waybar/style.css" or @import from a wrapper.
+ */
+
+@define-color bg_dark      #0a1a0f;
+@define-color bg            #152520;
+@define-color surface       #1f3a32;
+@define-color fg_muted      #4a7c6a;
+@define-color fg            #6ba68a;
+@define-color fg_bright     #8fd4b4;
+@define-color emerald       #2dd4bf;
+@define-color jade          #10b981;
+@define-color teal          #14b8a6;
+@define-color lantern       #f59e0b;
+@define-color error         #ef4444;
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", "FiraCode Nerd Font", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: rgba(10, 26, 15, 0.92);
+  color: @fg_bright;
+  border-bottom: 1px solid @surface;
+}
+
+tooltip {
+  background: @surface;
+  border: 1px solid @emerald;
+}
+
+tooltip label {
+  color: @fg_bright;
+  padding: 6px 10px;
+}
+
+#workspaces button {
+  padding: 4px 10px;
+  color: @fg_muted;
+  background: transparent;
+}
+
+#workspaces button:hover {
+  background: rgba(45, 212, 191, 0.15);
+  color: @emerald;
+}
+
+#workspaces button.focused {
+  color: @bg_dark;
+  background: @emerald;
+  border-radius: 6px;
+}
+
+#workspaces button.urgent {
+  background: @error;
+  color: #ffffff;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#network,
+#pulseaudio,
+#tray,
+#window,
+#custom-* {
+  padding: 2px 12px;
+  color: @fg_bright;
+}
+
+#clock {
+  color: @emerald;
+  font-weight: 600;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @jade;
+}
+
+#battery.warning:not(.charging) {
+  color: @lantern;
+}
+
+#battery.critical:not(.charging) {
+  color: @error;
+}
+
+#cpu {
+  color: @teal;
+}
+
+#memory {
+  color: @jade;
+}
+
+#network.disconnected {
+  color: @fg_muted;
+}
+
+#pulseaudio.muted {
+  color: @fg_muted;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}

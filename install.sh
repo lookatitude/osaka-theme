@@ -35,17 +35,19 @@ Environment:
                              1: require fonts/ (exit with error if missing)
 
 Components:
-  all          Everything (default): gnome, terminals, fonts (if available), wallpapers, docs
-  gnome        GTK/GNOME Shell theme → ~/.themes or ~/.local/share/themes
-  terminals    ghostty + alacritty + oh-my-posh configs
-  ghostty, alacritty, omp   Individual terminal configs (omp = oh-my-posh)
-  fonts        Copy bundled fonts (only if fonts/ present or INSTALL_FONTS=1)
-  wallpapers   Background images
-  docs         Palette reference → ~/.local/share/osaka-theme/
+  all          Everything (default): all groups below, including Wayland/CLI/editor extras
+  gnome        GTK/GNOME Shell theme
+  terminals    ghostty + alacritty + oh-my-posh
+  rice         Hyprland-oriented bundle: kitty, waybar, rofi, dunst, swaync, wlogout, btop,
+               fastfetch, bat, delta, nvim, vscode (same as: wayland, hypr)
+  kitty, waybar, rofi, dunst, swaync, wlogout, btop, fastfetch, bat, delta, nvim, vscode
+  fonts, wallpapers, docs
+  ghostty, alacritty, omp   (omp = oh-my-posh)
 
 Examples:
   ./install.sh
-  ./install.sh -c gnome,ghostty
+  ./install.sh -c rice
+  ./install.sh -c gnome,kitty,waybar
   COMPONENTS=wallpapers,docs ./install.sh
   INSTALL_FONTS=0 ./install.sh
 EOF
@@ -94,6 +96,9 @@ for _p in "${_parts[@]}"; do
       ;;
     oh-my-posh|oh_my_posh|posh)
       COMPONENT_LIST+=(omp)
+      ;;
+    rice|hypr|wayland)
+      COMPONENT_LIST+=(kitty waybar rofi dunst swaync wlogout btop fastfetch bat delta nvim vscode)
       ;;
     *)
       COMPONENT_LIST+=("$_p")
@@ -145,6 +150,17 @@ fi
 mkdir -p "$HOME/.config/ghostty/themes"
 mkdir -p "$HOME/.config/alacritty"
 mkdir -p "$HOME/.config/oh-my-posh"
+mkdir -p "$HOME/.config/kitty"
+mkdir -p "$HOME/.config/waybar"
+mkdir -p "$HOME/.config/rofi"
+mkdir -p "$HOME/.config/dunst"
+mkdir -p "$HOME/.config/swaync"
+mkdir -p "$HOME/.config/wlogout"
+mkdir -p "$HOME/.config/btop/themes"
+mkdir -p "$HOME/.config/fastfetch"
+mkdir -p "$HOME/.config/bat/themes"
+mkdir -p "$HOME/.config/nvim/colors"
+mkdir -p "$HOME/.config/osaka-theme"
 mkdir -p "$HOME/.local/share/fonts"
 mkdir -p "$HOME/.local/share/backgrounds"
 mkdir -p "$HOME/Pictures/wallpapers"
@@ -271,6 +287,170 @@ if should_install docs; then
   fi
 fi
 
+# Kitty
+if should_install kitty; then
+  echo ""
+  print_info "Installing Kitty theme..."
+  if [[ -f "$SCRIPT_DIR/terminal-themes/kitty/osaka.conf" ]]; then
+    cp "$SCRIPT_DIR/terminal-themes/kitty/osaka.conf" "$HOME/.config/kitty/"
+    print_status "Kitty → ~/.config/kitty/osaka.conf (add: include osaka.conf)"
+  else
+    print_error "Kitty theme not found"
+  fi
+fi
+
+# Waybar
+if should_install waybar; then
+  echo ""
+  print_info "Installing Waybar style..."
+  if [[ -f "$SCRIPT_DIR/app-themes/waybar/style.css" ]]; then
+    cp "$SCRIPT_DIR/app-themes/waybar/style.css" "$HOME/.config/waybar/"
+    print_status "Waybar style.css installed (back up your config if needed)"
+  else
+    print_error "Waybar style not found"
+  fi
+fi
+
+# Rofi
+if should_install rofi; then
+  echo ""
+  print_info "Installing Rofi theme..."
+  if [[ -f "$SCRIPT_DIR/app-themes/rofi/osaka.rasi" ]]; then
+    cp "$SCRIPT_DIR/app-themes/rofi/osaka.rasi" "$HOME/.config/rofi/"
+    print_status "Rofi osaka.rasi installed"
+  else
+    print_error "Rofi theme not found"
+  fi
+fi
+
+# Dunst
+if should_install dunst; then
+  echo ""
+  print_info "Installing Dunst config..."
+  if [[ -f "$SCRIPT_DIR/app-themes/dunst/dunstrc" ]]; then
+    cp "$SCRIPT_DIR/app-themes/dunst/dunstrc" "$HOME/.config/dunst/"
+    print_status "Dunst dunstrc installed (restart dunst)"
+  else
+    print_error "Dunst config not found"
+  fi
+fi
+
+# SwayNC
+if should_install swaync; then
+  echo ""
+  print_info "Installing SwayNC style..."
+  if [[ -f "$SCRIPT_DIR/app-themes/swaync/style.css" ]]; then
+    cp "$SCRIPT_DIR/app-themes/swaync/style.css" "$HOME/.config/swaync/"
+    print_status "SwayNC style.css installed (swaync-client reload-config)"
+  else
+    print_error "SwayNC style not found"
+  fi
+fi
+
+# wlogout
+if should_install wlogout; then
+  echo ""
+  print_info "Installing wlogout assets..."
+  if [[ -f "$SCRIPT_DIR/app-themes/wlogout/style.css" ]]; then
+    cp "$SCRIPT_DIR/app-themes/wlogout/style.css" "$HOME/.config/wlogout/"
+    print_status "wlogout style.css installed"
+  fi
+  if [[ -f "$SCRIPT_DIR/app-themes/wlogout/layout" ]]; then
+    cp "$SCRIPT_DIR/app-themes/wlogout/layout" "$HOME/.config/wlogout/"
+    print_status "wlogout layout installed"
+  fi
+fi
+
+# btop
+if should_install btop; then
+  echo ""
+  print_info "Installing btop theme..."
+  if [[ -f "$SCRIPT_DIR/cli-themes/btop/osaka.theme" ]]; then
+    cp "$SCRIPT_DIR/cli-themes/btop/osaka.theme" "$HOME/.config/btop/themes/"
+    print_status "btop osaka.theme → set color_theme=osaka in btop.conf"
+  else
+    print_error "btop theme not found"
+  fi
+fi
+
+# Fastfetch
+if should_install fastfetch; then
+  echo ""
+  print_info "Installing Fastfetch preset..."
+  if [[ -f "$SCRIPT_DIR/cli-themes/fastfetch/osaka.jsonc" ]]; then
+    cp "$SCRIPT_DIR/cli-themes/fastfetch/osaka.jsonc" "$HOME/.config/fastfetch/"
+    print_status "fastfetch osaka.jsonc → fastfetch --config ~/.config/fastfetch/osaka.jsonc"
+  else
+    print_error "Fastfetch preset not found"
+  fi
+fi
+
+# bat
+if should_install bat; then
+  echo ""
+  print_info "Installing bat theme..."
+  if [[ -f "$SCRIPT_DIR/cli-themes/bat/themes/Osaka.tmTheme" ]]; then
+    cp "$SCRIPT_DIR/cli-themes/bat/themes/Osaka.tmTheme" "$HOME/.config/bat/themes/"
+    print_status "bat Osaka.tmTheme → --theme=Osaka in bat config"
+  else
+    print_error "bat theme not found"
+  fi
+fi
+
+# delta (git sidecar)
+if should_install delta; then
+  echo ""
+  print_info "Installing delta gitconfig sidecar..."
+  if [[ -f "$SCRIPT_DIR/cli-themes/delta/delta-osaka.gitconfig" ]]; then
+    cp "$SCRIPT_DIR/cli-themes/delta/delta-osaka.gitconfig" "$HOME/.config/osaka-theme/"
+    print_status "delta-osaka.gitconfig → see cli-themes/delta/README.md"
+  else
+    print_error "delta sidecar not found"
+  fi
+fi
+
+# Neovim
+if should_install nvim; then
+  echo ""
+  print_info "Installing Neovim colorscheme..."
+  if [[ -f "$SCRIPT_DIR/editor-themes/nvim/colors/osaka.lua" ]]; then
+    cp "$SCRIPT_DIR/editor-themes/nvim/colors/osaka.lua" "$HOME/.config/nvim/colors/"
+    print_status "Neovim colors/osaka.lua → colorscheme osaka"
+  else
+    print_error "Neovim colorscheme not found"
+  fi
+fi
+
+# VS Code / Cursor extension
+if should_install vscode; then
+  echo ""
+  print_info "Installing VS Code / Cursor color theme extension..."
+  VSC_EXT_SRC="$SCRIPT_DIR/vscode-themes/osaka-night"
+  if [[ -d "$VSC_EXT_SRC" ]]; then
+    installed_ext=0
+    if [[ -d "$HOME/.vscode/extensions" ]]; then
+      rm -rf "$HOME/.vscode/extensions/osaka-night"
+      cp -r "$VSC_EXT_SRC" "$HOME/.vscode/extensions/osaka-night"
+      print_status "VS Code → ~/.vscode/extensions/osaka-night"
+      installed_ext=1
+    fi
+    if [[ -d "$HOME/.cursor/extensions" ]]; then
+      rm -rf "$HOME/.cursor/extensions/osaka-night"
+      cp -r "$VSC_EXT_SRC" "$HOME/.cursor/extensions/osaka-night"
+      print_status "Cursor → ~/.cursor/extensions/osaka-night"
+      installed_ext=1
+    fi
+    if (( ! installed_ext )); then
+      mkdir -p "$HOME/.local/share/osaka-theme"
+      rm -rf "$HOME/.local/share/osaka-theme/vscode-osaka-night"
+      cp -r "$VSC_EXT_SRC" "$HOME/.local/share/osaka-theme/vscode-osaka-night"
+      print_info "No ~/.vscode or ~/.cursor extensions dir; copied to ~/.local/share/osaka-theme/vscode-osaka-night"
+    fi
+  else
+    print_error "vscode-themes/osaka-night not found"
+  fi
+fi
+
 echo ""
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}   Installation Complete!${NC}"
@@ -278,14 +458,18 @@ echo -e "${GREEN}========================================${NC}"
 echo ""
 echo -e "${YELLOW}Next steps:${NC}"
 echo ""
-echo "1. ${BLUE}Activate GNOME Theme:${NC}"
+echo -e "1. ${BLUE}Activate GNOME Theme:${NC}"
 echo "   - GNOME Tweaks → Appearance → Applications → Osaka-Green-Dark-Compact"
 echo "   - Or: gsettings set org.gnome.desktop.interface gtk-theme 'Osaka-Green-Dark-Compact'"
 echo ""
-echo "2. ${BLUE}Set wallpaper:${NC} ~/.local/share/backgrounds/osaka-jade-bg-2.jpg"
+echo -e "2. ${BLUE}Set wallpaper:${NC} ~/.local/share/backgrounds/osaka-jade-bg-2.jpg"
 echo ""
-echo "3. ${BLUE}Terminal:${NC} Ghostty theme=osaka; Alacritty import osaka.toml; Oh-My-Posh config path in README"
+echo -e "3. ${BLUE}Terminals / shell:${NC} Ghostty, Alacritty, Kitty, Oh My Posh — see README"
 echo ""
-echo "4. ${BLUE}Fonts:${NC} If skipped, install Nerd Fonts from upstream (see README)."
+echo -e "4. ${BLUE}Wayland stack:${NC} waybar, rofi, dunst, swaync, wlogout — README app-themes/*"
+echo ""
+echo -e "5. ${BLUE}CLI / editors:${NC} btop, fastfetch, bat, delta, Neovim, VS Code/Cursor — README"
+echo ""
+echo -e "6. ${BLUE}Fonts:${NC} If skipped, install Nerd Fonts from upstream (see README)."
 echo ""
 echo -e "${GREEN}Enjoy your Osaka theme!${NC}"

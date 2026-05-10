@@ -1,0 +1,8 @@
+# Osaka Night — sample wlogout layout (4 buttons)
+# Copy to ~/.config/wlogout/layout alongside style.css
+# See `man wlogout` for your installed version.
+
+suspend
+logout
+reboot
+shutdown

@@ -1,0 +1,107 @@
+/**
+ * Osaka Night — Rofi theme
+ * Usage: rofi -show drun -theme ~/.config/rofi/osaka.rasi
+ */
+
+configuration {
+}
+
+* {
+    bg-dark:     #0a1a0f;
+    bg:          #152520;
+    surface:     #1f3a32;
+    fg-muted:    #4a7c6a;
+    fg:          #6ba68a;
+    fg-bright:   #8fd4b4;
+    emerald:     #2dd4bf;
+    jade:        #10b981;
+    teal:        #14b8a6;
+    lantern:     #f59e0b;
+    error:       #ef4444;
+    selected-fg: #0a1a0f;
+}
+
+window {
+    background-color: @bg-dark;
+    border: 2px;
+    border-color: @emerald;
+    border-radius: 12px;
+    width: 560px;
+    padding: 12px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 8px;
+    children: [ inputbar, listview, message ];
+}
+
+inputbar {
+    background-color: @surface;
+    border-radius: 8px;
+    padding: 8px 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @emerald;
+    padding: 0 8px 0 0;
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg-bright;
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+listview {
+    background-color: @bg;
+    border-radius: 8px;
+    columns: 1;
+    lines: 8;
+    spacing: 4px;
+    padding: 8px;
+}
+
+element {
+    background-color: transparent;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @emerald;
+    text-color: @selected-fg;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element-icon {
+    size: 28px;
+    padding: 0 10px 0 0;
+}
+
+element-text {
+    font: "JetBrainsMono Nerd Font 13";
+}
+
+message {
+    background-color: @surface;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+textbox {
+    text-color: @fg-muted;
+    font: "JetBrainsMono Nerd Font 12";
+}

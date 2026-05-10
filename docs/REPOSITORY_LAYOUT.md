@@ -1,23 +1,33 @@
 # Repository layout
 
-Conventions for adding new Osaka ports (terminals, editors, greeters, etc.).
+Conventions for Osaka ports (terminals, Wayland UI, CLI tools, editors).
 
 | Path | Purpose |
 |------|---------|
-| [`themes/gnome/Osaka-Green-Dark-Compact/`](../themes/gnome/Osaka-Green-Dark-Compact/) | GTK 2/3/4, GNOME Shell, Metacity, Cinnamon, xfwm assets |
-| [`themes/gdm/`](../themes/gdm/) | Reserved for future GDM/greeter-specific sources (see [`gdm.md`](gdm.md)) |
-| [`terminal-themes/<app>/`](../terminal-themes/) | One subdirectory per app (`ghostty`, `alacritty`, `oh-my-posh`, …) |
+| [`themes/gnome/Osaka-Green-Dark-Compact/`](../themes/gnome/Osaka-Green-Dark-Compact/) | GTK 2/3/4, GNOME Shell, Metacity, Cinnamon, xfwm |
+| [`themes/gdm/`](../themes/gdm/) | Reserved for GDM/greeter ([`gdm.md`](gdm.md)) |
+| [`terminal-themes/<app>/`](../terminal-themes/) | Ghostty, Alacritty, **Kitty**, Oh My Posh |
+| [`app-themes/<app>/`](../app-themes/) | Waybar, Rofi, Dunst, SwayNC, wlogout |
+| [`cli-themes/<app>/`](../cli-themes/) | btop, fastfetch, bat (`themes/*.tmTheme`), delta (`delta-osaka.gitconfig`) |
+| [`editor-themes/nvim/`](../editor-themes/nvim/) | Neovim `colors/osaka.lua` |
+| [`vscode-themes/osaka-night/`](../vscode-themes/osaka-night/) | VS Code / Cursor color theme (folder extension) |
 | [`wallpapers/`](../wallpapers/) | Background images |
-| [`docs/osaka-palette.md`](osaka-palette.md) | Canonical palette — align new ports with these hex values |
-| [`scripts/dev-sync.sh`](../scripts/dev-sync.sh) | Copy GNOME theme to `~/.themes` or `~/.local/share/themes` after edits |
+| [`docs/osaka-palette.md`](osaka-palette.md) | Canonical hex values |
+| [`scripts/dev-sync.sh`](../scripts/dev-sync.sh) | GNOME theme → `~/.themes` |
 
-**Fonts** are intentionally **not** tracked in git (see root [`README.md`](../README.md)). Users install [Nerd Fonts](https://www.nerdfonts.com/) or a release bundle.
+**Fonts** are gitignored; see root README.
+
+## Installer shortcuts
+
+| Shortcut | Expands to |
+|----------|------------|
+| `terminals` | ghostty, alacritty, omp |
+| `rice`, `hypr`, `wayland` | kitty, waybar, rofi, dunst, swaync, wlogout, btop, fastfetch, bat, delta, nvim, vscode |
 
 ## Adding a new port
 
-1. Read **Usage Notes** and color tables in [`osaka-palette.md`](osaka-palette.md).
-2. Add a file under the appropriate `terminal-themes/<app>/` or new top-level folder if it is not a terminal.
-3. Prefer **Background Neutral** (`#0a0a0a`) for terminal panes unless the target is UI chrome (then use **Background Dark** `#0a1a0f` / **Background** `#152520` as documented).
-4. Document activation in [`README.md`](../README.md) and mention any optional peer packages (icons, cursors).
+1. Follow [`osaka-palette.md`](osaka-palette.md).  
+2. Place files under the directory group above; wire **`install.sh`** with a new `should_install` branch if the target should be part of `all` / `rice`.  
+3. Document activation in root [`README.md`](../README.md).
 
-There is no separate machine-readable palette file; **markdown in `docs/` stays canonical** to avoid drift until automated extraction is worth it.
+Markdown stays the single source of truth for palette hex values unless you add generated manifests later.

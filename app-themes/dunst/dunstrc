@@ -1,0 +1,57 @@
+# Osaka Night — Dunst
+# Install to ~/.config/dunst/dunstrc (merge with backup if you have custom rules)
+
+[global]
+    monitor = 0
+    follow = mouse
+    geometry = "360x8-24+48"
+    indicate_hidden = yes
+    shrink = no
+    transparency = 0
+    separator_height = 2
+    padding = 12
+    horizontal_padding = 14
+    frame_width = 2
+    frame_color = "#2dd4bf"
+    separator_color = frame
+    sort = yes
+    idle_threshold = 120
+    font = JetBrainsMono Nerd Font 11
+    line_height = 0
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 64
+    icon_path = /usr/share/icons/hicolor/scalable:/usr/share/icons/Papirus:/usr/share/icons/breeze
+    sticky_history = yes
+    history_length = 20
+    browser = /usr/bin/xdg-open
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    corner_radius = 10
+
+[urgency_low]
+    background = "#152520"
+    foreground = "#6ba68a"
+    timeout = 8
+
+[urgency_normal]
+    background = "#1f3a32"
+    foreground = "#8fd4b4"
+    timeout = 12
+
+[urgency_critical]
+    background = "#7f1d1d"
+    foreground = "#f87171"
+    frame_color = "#ef4444"
+    timeout = 0

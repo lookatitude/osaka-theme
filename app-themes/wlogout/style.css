@@ -1,0 +1,49 @@
+/* Osaka Night — wlogout
+ * Use with layout file — buttons use these GTK CSS nodes.
+ */
+
+@define-color bg_dark       #0a1a0f;
+@define-color bg            #152520;
+@define-color surface       #1f3a32;
+@define-color fg_bright     #8fd4b4;
+@define-color emerald       #2dd4bf;
+@define-color jade          #10b981;
+@define-color lantern       #f59e0b;
+@define-color error         #ef4444;
+
+window {
+    background: alpha(@bg_dark, 0.94);
+}
+
+button {
+    border-radius: 14px;
+    border: 2px solid @emerald;
+    color: @fg_bright;
+    background: @surface;
+    padding: 18px;
+    margin: 10px;
+    font-size: 16px;
+}
+
+button:focus,
+button:hover {
+    background: alpha(@emerald, 0.25);
+    outline: none;
+}
+
+#shutdown {
+    border-color: @error;
+    color: #f87171;
+}
+
+#reboot {
+    border-color: @jade;
+}
+
+#logout {
+    border-color: @emerald;
+}
+
+#suspend {
+    border-color: @lantern;
+}

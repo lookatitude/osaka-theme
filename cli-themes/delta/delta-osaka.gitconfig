@@ -1,0 +1,16 @@
+# Osaka Night — delta feature bundle (include from ~/.gitconfig)
+# After install: git config --global include.path ~/.config/osaka-theme/delta-osaka.gitconfig
+# Then: git config --global delta.features osaka
+# (Or add both [include] and [delta] sections manually — see cli-themes/delta/README.md)
+
+[delta "osaka"]
+    dark = true
+    navigate = true
+    line-numbers = true
+    syntax-theme = Osaka
+    minus-style = "#ef4444" "#1f3a32"
+    minus-emph-style = "#f87171" "#7f1d1d"
+    plus-style = "#10b981" "#152520"
+    plus-emph-style = "#34d399" "#0a1a0f"
+    zero-style = "#6ba68a"
+    whitespace-error-style = "#f59e0b"
