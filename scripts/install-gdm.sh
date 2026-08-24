@@ -14,6 +14,8 @@ NC='\033[0m'
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 GDM_THEME_DIR="$REPO_ROOT/themes/gdm"
+OSAKA_SHELL_DIR="$REPO_ROOT/themes/gnome/Osaka-Green-Dark-Compact/gnome-shell"
+OSAKA_SHELL_CSS="$OSAKA_SHELL_DIR/gnome-shell.css"
 WALLPAPER="$REPO_ROOT/wallpapers/osaka-jade-5120x1440.jpg"
 OVERLAY_CSS="$GDM_THEME_DIR/gnome-shell.css"
 
@@ -99,25 +101,29 @@ build_gresource() {
 
   extract_theme "$source_gresource" "$shell_dir"
 
-  # Prefer dark stylesheet as base when present (GNOME 40+)
-  if [[ -f "$shell_dir/gnome-shell-dark.css" && ! -f "$shell_dir/gnome-shell.css" ]]; then
-    cp "$shell_dir/gnome-shell-dark.css" "$shell_dir/gnome-shell.css"
+  # Match session lock: use the same Osaka Shell CSS User Themes loads, plus assets.
+  if [[ ! -f "$OSAKA_SHELL_CSS" ]]; then
+    print_error "Missing Osaka Shell theme: $OSAKA_SHELL_CSS"
+    exit 1
   fi
+  mkdir -p "$shell_dir/assets"
+  if [[ -d "$OSAKA_SHELL_DIR/assets" ]]; then
+    cp -a "$OSAKA_SHELL_DIR/assets/." "$shell_dir/assets/"
+  fi
+  cp -f "$OSAKA_SHELL_CSS" "$shell_dir/gnome-shell.css"
+  cp -f "$OSAKA_SHELL_CSS" "$shell_dir/gnome-shell-dark.css"
+  # Greeter is dark; keep light/HC as Osaka too so GDM never falls back to stock chrome
+  cp -f "$OSAKA_SHELL_CSS" "$shell_dir/gnome-shell-light.css"
+  cp -f "$OSAKA_SHELL_CSS" "$shell_dir/gnome-shell-high-contrast.css"
 
   append_overlay "$shell_dir/gnome-shell.css" "$OVERLAY_CSS"
   append_overlay "$shell_dir/gnome-shell-dark.css" "$OVERLAY_CSS"
   append_overlay "$shell_dir/gnome-shell-light.css" "$OVERLAY_CSS"
   append_overlay "$shell_dir/gnome-shell-high-contrast.css" "$OVERLAY_CSS"
 
-  if [[ ! -f "$shell_dir/gnome-shell.css" && -f "$shell_dir/gnome-shell-dark.css" ]]; then
-    cp "$shell_dir/gnome-shell-dark.css" "$shell_dir/gnome-shell.css"
-  fi
-
   # Greeter aliases used by some distros
-  if [[ -f "$shell_dir/gnome-shell.css" ]]; then
-    cp "$shell_dir/gnome-shell.css" "$shell_dir/gdm.css"
-    cp "$shell_dir/gnome-shell.css" "$shell_dir/gdm3.css"
-  fi
+  cp -f "$shell_dir/gnome-shell.css" "$shell_dir/gdm.css"
+  cp -f "$shell_dir/gnome-shell.css" "$shell_dir/gdm3.css"
 
   cp -f "$WALLPAPER" "$shell_dir/background"
   : >"$shell_dir/$CUSTOM_IDENTITY"
@@ -126,7 +132,8 @@ build_gresource() {
     echo '<?xml version="1.0" encoding="UTF-8"?>'
     echo '<gresources>'
     echo ' <gresource prefix="/org/gnome/shell/theme">'
-    find "$shell_dir" -type f -printf '%P\n' | sort | while IFS= read -r f; do
+    find="$([ -x /usr/bin/find ] && echo /usr/bin/find || echo find)"
+    "$find" "$shell_dir" -type f -printf '%P\n' | sort | while IFS= read -r f; do
       echo "  <file>$f</file>"
     done
     echo ' </gresource>'
@@ -159,6 +166,10 @@ do_rollback() {
 do_install() {
   if [[ ! -f "$OVERLAY_CSS" ]]; then
     print_error "Missing overlay: $OVERLAY_CSS"
+    exit 1
+  fi
+  if [[ ! -f "$OSAKA_SHELL_CSS" ]]; then
+    print_error "Missing Osaka Shell theme: $OSAKA_SHELL_CSS"
     exit 1
   fi
   if [[ ! -f "$WALLPAPER" ]]; then

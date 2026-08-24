@@ -14,8 +14,8 @@ NC='\033[0m'
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Copy existing path to path.osaka-backup.TIMESTAMP before overwrite (unless OSAKA_INSTALL_FORCE=1).
-# IMPORTANT: never backup *inside* ~/.vscode/extensions or ~/.cursor/extensions — a copied folder still
-# has package.json and the editor treats it as a second extension (same id), which breaks theme discovery.
+# IMPORTANT: never leave backups inside discovery roots — GTK theme pickers and VS Code/Cursor treat
+# sibling folders under ~/.themes or */extensions as extra installable themes.
 backup_before_copy() {
   local dest="$1"
   if [[ "${OSAKA_INSTALL_FORCE:-}" == "1" ]]; then
@@ -24,30 +24,45 @@ backup_before_copy() {
   if [[ ! -e "$dest" ]]; then
     return 0
   fi
-  local ts
+  local ts bak_root base hint
   ts="$(date +%Y%m%d-%H%M%S)"
+  bak_root="${HOME}/.local/share/osaka-theme/install-backups"
+  base="$(basename "$dest")"
+
   if [[ "$dest" == *"/.vscode/extensions/"* || "$dest" == *"/.cursor/extensions/"* ]]; then
-    local bak_root="${HOME}/.local/share/osaka-theme/install-backups"
     mkdir -p "$bak_root"
-    local base hint="vscode"
-    base="$(basename "$dest")"
+    hint="vscode"
     [[ "$dest" == *"/.cursor/extensions/"* ]] && hint="cursor"
     print_info "Existing extension path preserved as ${bak_root}/${hint}-${base}.osaka-backup.${ts}"
     cp -a "$dest" "${bak_root}/${hint}-${base}.osaka-backup.${ts}"
     return 0
   fi
+
+  # GTK / Shell theme dirs: picker lists every folder under ~/.themes and ~/.local/share/themes
+  if [[ "$dest" == *"/.themes/"* || "$dest" == *"/.local/share/themes/"* ]]; then
+    mkdir -p "$bak_root"
+    print_info "Existing GTK theme preserved as ${bak_root}/gtk-${base}.osaka-backup.${ts}"
+    cp -a "$dest" "${bak_root}/gtk-${base}.osaka-backup.${ts}"
+    return 0
+  fi
+
   print_info "Existing path preserved as ${dest}.osaka-backup.${ts}"
   cp -a "$dest" "${dest}.osaka-backup.${ts}"
 }
 
-# Remove stale *.osaka-backup.* trees left under extension roots (see backup_before_copy note).
+# Remove stale *.osaka-backup.* trees left under discovery roots (see backup_before_copy note).
 cleanup_extension_osaka_backups_in_roots() {
   local d x
-  for d in "${HOME}/.vscode/extensions" "${HOME}/.cursor/extensions"; do
+  for d in \
+    "${HOME}/.vscode/extensions" \
+    "${HOME}/.cursor/extensions" \
+    "${HOME}/.themes" \
+    "${HOME}/.local/share/themes"
+  do
     [[ -d "$d" ]] || continue
     for x in "$d"/*.osaka-backup.*; do
       [[ -e "$x" ]] || continue
-      print_info "Removing stale extension backup from $(basename "$d"): $(basename "$x")"
+      print_info "Removing stale backup from $(basename "$d"): $(basename "$x")"
       rm -rf "$x"
     done
   done
@@ -324,12 +339,16 @@ mkdir -p "$HOME/Pictures/wallpapers"
 
 print_status "Directories ready"
 
+# Drop discovery-root backups so GTK / editor pickers only list the live theme
+cleanup_extension_osaka_backups_in_roots
+
 # GNOME theme
 if should_install gnome; then
   echo ""
   print_info "Installing GNOME theme..."
   if [[ -d "$SCRIPT_DIR/themes/gnome/Osaka-Green-Dark-Compact" ]]; then
     backup_before_copy "$THEME_DIR/Osaka-Green-Dark-Compact"
+    rm -rf "$THEME_DIR/Osaka-Green-Dark-Compact"
     cp -r "$SCRIPT_DIR/themes/gnome/Osaka-Green-Dark-Compact" "$THEME_DIR/"
     record_install "$THEME_DIR/Osaka-Green-Dark-Compact"
     print_status "GNOME theme installed to $THEME_DIR/Osaka-Green-Dark-Compact"

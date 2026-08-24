@@ -4,7 +4,7 @@ Login-screen overlay for GNOME’s greeter (`gnome-shell-theme.gresource`).
 
 | File | Role |
 |------|------|
-| [`gnome-shell.css`](gnome-shell.css) | CSS overlay (background cover + Osaka login accents) |
+| [`gnome-shell.css`](gnome-shell.css) | Wallpaper-only overlay (cover fit). Chrome comes from the Osaka Shell theme. |
 
 Wallpaper is **not** stored here: [`scripts/install-gdm.sh`](../../scripts/install-gdm.sh) embeds [`wallpapers/osaka-jade-5120x1440.jpg`](../../wallpapers/osaka-jade-5120x1440.jpg) as `background` in the gresource.
 
