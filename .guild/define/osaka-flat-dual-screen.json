@@ -1,0 +1,75 @@
+{
+  "schema_version": "guild.define.v1",
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "Session and GDM backgrounds use sized Osaka wallpapers for DP-4 5120×1440 (primary) and DP-3 2560×1440 (secondary); GDM remains one cover image (ultrawide master) with a sensible center crop on 16:9."
+    },
+    {
+      "id": "AC-2",
+      "text": "GTK 3/4 and GNOME Shell theme surfaces reduce decorative border-radius: large radii (10px+, pills 9999px on panels/menus/dialogs) flattened toward 0–4px; functional circular controls (radios, toggles, avatar chips) may keep round shape where UX requires it."
+    },
+    {
+      "id": "AC-3",
+      "text": "Shell/GTK accents, symbolic/icon-adjacent colors, and leftover Material neutrals (#212121, #66BB6A-class greens) align with docs/osaka-palette.md (emerald #2dd4bf, jade #10b981, surfaces #0a1a0f/#152520/#1f3a32)."
+    },
+    {
+      "id": "AC-4",
+      "text": "Wayland rice ports that expose radius or accent tokens (Waybar, Rofi, SwayNC, Dunst, wlogout) are updated for visual consistency with the flatter GTK/Shell look where they share the Osaka palette."
+    },
+    {
+      "id": "AC-5",
+      "text": "After Shell/GDM CSS changes, scripts/install-gdm.sh can be re-run so the greeter gresource matches the polished overlay; rollback via --rollback remains documented."
+    },
+    {
+      "id": "AC-6",
+      "text": "Cinnamon theme CSS (themes/gnome/.../cinnamon/cinnamon.css) remaps Material #66BB6A accents to Osaka emerald/jade; GTK error/warning/destructive colors use palette #ef4444 and #f59e0b instead of stock Material reds/yellows."
+    },
+    {
+      "id": "AC-7",
+      "text": "palette/osaka.yaml includes full UI surface tokens (not terminals-only); scripts/generate-terminal-themes.py (or successor) generates or CI-checks VS Code, nvim, OMP, and rice CSS vars from the same source."
+    },
+    {
+      "id": "AC-8",
+      "text": "Portable install story: install.sh documents or implements --activate (gsettings gtk/icon/cursor/wallpaper), Flatpak GTK theme overrides, and uninstall/update/version paths so another machine can apply Osaka end-to-end."
+    }
+  ],
+  "user_stories": [
+    "As a dual-monitor GNOME user (ultrawide primary + 16:9 side), I want backgrounds and UI chrome sized and cropped correctly so login and desktop look intentional on both screens.",
+    "As someone who prefers a sharper Osaka aesthetic, I want rounded corners reduced so panels, menus, and dialogs feel flatter and less pill-shaped.",
+    "As a theme user, I want icon and accent colors to match the Osaka night palette so GTK, Shell, and rice ports feel like one system."
+  ],
+  "non_goals": [
+    "True per-monitor different GDM wallpapers or a 7680×1440 span greeter image.",
+    "Shipping or recoloring third-party icon/cursor packages (Tela-circle-dark, Vimix); only theme-owned SVG/CSS colors.",
+    "Redesigning layout density/compact metrics beyond radius and color polish.",
+    "Fixing broken AUR gdm-settings (Homebrew Python/gi)."
+  ],
+  "risks": [
+    "Aggressive radius flattening can break Assumed circular widgets (switches, radio buttons) if selectors are too broad.",
+    "GTK CSS is large and partly generated; blind global search-replace of border-radius may regress focus rings or notebook tabs.",
+    "gnome-shell / gdm package upgrades overwrite the installed gresource until install-gdm.sh is re-run.",
+    "Ultrawide blur-extend wallpaper may look soft at the edges compared to native 5120 art."
+  ],
+  "affected_surfaces": [
+    "themes/gnome/Osaka-Green-Dark-Compact/gtk-3.0/",
+    "themes/gnome/Osaka-Green-Dark-Compact/gtk-4.0/",
+    "themes/gnome/Osaka-Green-Dark-Compact/gnome-shell/",
+    "themes/gdm/",
+    "wallpapers/",
+    "themes/gnome/Osaka-Green-Dark-Compact/cinnamon/",
+    "palette/osaka.yaml",
+    "scripts/generate-terminal-themes.py",
+    "install.sh",
+    "app-themes/waybar|rofi|swaync|dunst|wlogout (radius/accent tokens)",
+    "docs/gdm.md, docs/osaka-palette.md, README wallpaper notes"
+  ],
+  "test_implications": [
+    "Visual check on DP-4 5120×1440 and DP-3 2560×1440: wallpaper cover/crop, panel/menu corners, login greeter after logout.",
+    "Spot-check GTK apps (Nautilus, Settings, GTK4): buttons, entries, popovers — no broken circular radios/switches.",
+    "rg audit: no #66BB6A in Shell or Cinnamon; GTK destructive/warning use #ef4444/#f59e0b.",
+    "Generator dry-run or CI diff after palette/osaka.yaml edit updates terminals + at least one editor/rice artifact.",
+    "Flatpak override steps documented or scripted; gsettings activation documented or scripted."
+    "gresource list verifies background + custom-theme after optional GDM reinstall."
+  ]
+}

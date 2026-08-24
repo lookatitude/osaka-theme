@@ -65,23 +65,23 @@ stage {
 }
 
 .hotplug-notification-item:first-child {
-  border-radius: 9999px 0 0 9999px;
+  border-radius: 4px 0 0 4px;
 }
 
 .hotplug-notification-item:last-child {
   border-right-width: 0;
-  border-radius: 0 9999px 9999px 0;
+  border-radius: 0 4px 4px 0;
 }
 
 .hotplug-notification-item:first-child:last-child {
   border-right-width: 0;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .modal-dialog .modal-dialog-button {
   border: none;
   margin: 0;
-  border-radius: 9999px;
+  border-radius: 4px;
   color: rgba(255, 255, 255, 0.7);
   background-color: rgba(255, 255, 255, 0.04);
   border-color: transparent;
@@ -227,7 +227,7 @@ stage {
 
 /* WIDGETS */
 .shell-link {
-  border-radius: 10px;
+  border-radius: 4px;
   color: #2dd4bf;
   background-color: transparent;
 }
@@ -254,7 +254,7 @@ stage {
 StEntry {
   min-height: 32px;
   padding: 0 8px;
-  border-radius: 9999px;
+  border-radius: 4px;
   border-width: 0;
   selection-background-color: rgba(102, 187, 106, 0.35) !important;
   selected-color: #2dd4bf !important;
@@ -284,7 +284,7 @@ StEntry:insensitive {
 
 StEntry StIcon.capslock-warning {
   icon-size: 16px;
-  warning-color: #FBC02D;
+  warning-color: #f59e0b;
   padding: 0 4px;
 }
 
@@ -417,7 +417,7 @@ StEntry StLabel.hint-text {
   min-height: 24px;
   padding: 4px 8px;
   border: none;
-  border-radius: 10px;
+  border-radius: 4px;
   text-align: center;
   font-size: 9.75pt;
   font-weight: 500;
@@ -478,7 +478,7 @@ StEntry StLabel.hint-text {
   min-height: 16px;
   min-width: 16px;
   padding: 8px;
-  border-radius: 9999px;
+  border-radius: 4px;
   border: none;
   color: rgba(255, 255, 255, 0.7);
   background-color: transparent;
@@ -652,7 +652,7 @@ StEntry StLabel.hint-text {
   -barlevel-height: 2px;
   -barlevel-background-color: rgba(255, 255, 255, 0.3);
   -barlevel-active-background-color: #2dd4bf;
-  -barlevel-overdrive-color: #F44336;
+  -barlevel-overdrive-color: #ef4444;
   -barlevel-overdrive-separator-width: 2px;
   -slider-handle-radius: 6px;
   color: white;
@@ -752,7 +752,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 4px;
   margin: 0 3px 14px;
   background-color: rgba(33, 33, 33, 0.97);
-  border-radius: 16px;
+  border-radius: 4px;
   border: none;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 }
@@ -763,14 +763,14 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   color: white !important;
   background-color: transparent;
   transition-duration: 100ms;
-  border-radius: 12px;
+  border-radius: 4px;
   background-image: none;
   border: none;
 }
 
 .popup-menu .popup-menu-item:checked {
   font-weight: normal;
-  border-radius: 12px 12px 0 0;
+  border-radius: 4px 4px 0 0;
   border: none;
   box-shadow: none;
   background-color: rgba(255, 255, 255, 0.95) !important;
@@ -847,7 +847,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .popup-menu .popup-sub-menu {
   margin: 0;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 4px 4px;
   border: none;
   box-shadow: none;
   background-image: none;
@@ -857,7 +857,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .popup-menu .popup-sub-menu .popup-menu-item {
   margin: 0;
-  border-radius: 12px;
+  border-radius: 4px;
   background-image: none;
   color: rgba(0, 0, 0, 0.75) !important;
 }
@@ -950,7 +950,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .datemenu-popover {
-  border-radius: 22px !important;
+  border-radius: 4px !important;
 }
 
 .datemenu-calendar-column {
@@ -994,7 +994,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .datemenu-today-button {
   min-height: 40px;
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 4px;
   border: none;
   box-shadow: none;
   text-shadow: none;
@@ -1027,7 +1027,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   height: 16px;
   margin: 2px;
   padding: 6px 16px;
-  border-radius: 10px;
+  border-radius: 4px;
   color: rgba(255, 255, 255, 0.7) !important;
   background-color: transparent !important;
   font-weight: bold;
@@ -1045,7 +1045,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   height: 24px !important;
   margin: 2px !important;
   padding: 2px !important;
-  border-radius: 9999px;
+  border-radius: 4px;
   background-color: transparent;
   color: rgba(255, 255, 255, 0.7);
 }
@@ -1092,7 +1092,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   height: 2.5em !important;
   padding: 0 !important;
   margin: 2px !important;
-  border-radius: 9999px;
+  border-radius: 4px;
   color: rgba(255, 255, 255, 0.7) !important;
   border: none !important;
   font-feature-settings: "tnum";
@@ -1129,7 +1129,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   height: 20px !important;
   margin-top: 2px !important;
   padding: 4px 0 0 !important;
-  border-radius: 9999px;
+  border-radius: 4px;
   background-color: transparent !important;
   color: rgba(255, 255, 255, 0.5) !important;
   font-size: 9pt;
@@ -1199,7 +1199,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .calendar-week-number {
   margin: 6px !important;
   padding: 0 5px !important;
-  border-radius: 9999px;
+  border-radius: 4px;
   background-color: rgba(255, 255, 255, 0.03);
   color: rgba(255, 255, 255, 0.5);
   font-size: 8.25pt;
@@ -1213,7 +1213,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .weather-button,
 .events-button {
   padding: 4px 8px;
-  border-radius: 10px;
+  border-radius: 4px;
   border: none;
   box-shadow: none;
   text-shadow: none;
@@ -1397,7 +1397,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .message-list-controls .dnd-button {
   border-width: 2px;
   border-color: transparent;
-  border-radius: 32px;
+  border-radius: 4px;
   border-style: solid;
 }
 
@@ -1435,7 +1435,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .message {
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 4px;
   margin: 0;
 }
@@ -1456,7 +1456,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .message:second-in-stack {
-  background-color: #303030 !important;
+  background-color: #1f3a32 !important;
   box-shadow: none;
 }
 
@@ -1598,7 +1598,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .message-media-control {
   margin: 8px 2px !important;
   padding: 0 8px !important;
-  border-radius: 9999px;
+  border-radius: 4px;
   color: rgba(255, 255, 255, 0.7);
   border: none;
 }
@@ -1714,7 +1714,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .quick-settings {
   padding: 12px !important;
-  border-radius: 28px !important;
+  border-radius: 4px !important;
   margin-top: 2px !important;
   border: none;
 }
@@ -1737,7 +1737,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle, .quick-toggle-has-menu {
-  border-radius: 9999px;
+  border-radius: 4px;
   min-width: 10.5em;
   max-width: 10.5em;
   min-height: 34px;
@@ -1760,17 +1760,17 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .quick-toggle:checked {
   background-color: #2dd4bf !important;
-  color: white !important;
+  color: #0a1a0f !important;
 }
 
 .quick-toggle:checked:hover {
-  background-color: #75c279 !important;
-  color: white !important;
+  background-color: #5eead4 !important;
+  color: #0a1a0f !important;
 }
 
 .quick-toggle:checked:active {
-  background-color: #85c988 !important;
-  color: white !important;
+  background-color: #14b8a6 !important;
+  color: #0a1a0f !important;
 }
 
 .quick-toggle > StBoxLayout {
@@ -1812,7 +1812,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle-has-menu .quick-toggle:ltr {
-  border-radius: 9999px 0 0 9999px;
+  border-radius: 4px 0 0 4px;
 }
 
 .quick-toggle-has-menu .quick-toggle:ltr > StBoxLayout {
@@ -1820,7 +1820,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle-has-menu .quick-toggle:rtl {
-  border-radius: 0 9999px 9999px 0;
+  border-radius: 0 4px 4px 0;
 }
 
 .quick-toggle-has-menu .quick-toggle:rtr > StBoxLayout {
@@ -1828,11 +1828,11 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle-has-menu .quick-toggle:ltr:last-child {
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .quick-toggle-has-menu .quick-toggle:rtl:last-child {
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button {
@@ -1850,26 +1850,26 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:checked {
-  background-color: #6ebe71 !important;
-  color: white !important;
+  background-color: #2dd4bf !important;
+  color: #0a1a0f !important;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
-  background-color: #7dc580 !important;
-  color: white !important;
+  background-color: #5eead4 !important;
+  color: #0a1a0f !important;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
-  background-color: #8ccc8f !important;
-  color: white !important;
+  background-color: #14b8a6 !important;
+  color: #0a1a0f !important;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:ltr {
-  border-radius: 0 9999px 9999px 0;
+  border-radius: 0 4px 4px 0;
 }
 
 .quick-toggle-has-menu .quick-toggle-menu-button:rtl {
-  border-radius: 9999px 0 0 9999px;
+  border-radius: 4px 0 0 4px;
 }
 
 .quick-toggle-has-menu .quick-toggle-separator {
@@ -1911,7 +1911,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle-menu {
-  border-radius: 20px !important;
+  border-radius: 4px !important;
   padding: 8px;
   margin: 8px 14px 0;
   background-color: white !important;
@@ -1925,7 +1925,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .quick-toggle-menu .popup-menu-item {
   padding: 6px !important;
-  border-radius: 9999px !important;
+  border-radius: 4px !important;
   color: rgba(0, 0, 0, 0.65) !important;
 }
 
@@ -1974,7 +1974,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .quick-toggle-menu .header .icon {
   icon-size: 24px;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 6px;
   background-color: rgba(0, 0, 0, 0.08) !important;
 }
@@ -2107,7 +2107,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   width: 34em;
   margin: 4px;
   padding: 4px;
-  border-radius: 16px;
+  border-radius: 4px;
   border-left: none;
   border-bottom: none;
   box-shadow: 0 3px 3px rgba(0, 0, 0, 0.32);
@@ -2177,7 +2177,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .modal-dialog {
-  border-radius: 24px;
+  border-radius: 4px;
   color: white;
   background-color: #2C2C2C;
   border: 0 none rgba(0, 0, 0, 0.75);
@@ -2209,7 +2209,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .end-session-dialog .modal-dialog-button:last-child {
   color: white !important;
-  background-color: #F44336;
+  background-color: #ef4444;
 }
 
 .end-session-dialog .modal-dialog-button:last-child:hover {
@@ -2224,7 +2224,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .end-session-dialog .end-session-dialog-battery-warning,
 .end-session-dialog .dialog-list-title {
-  color: #FBC02D;
+  color: #f59e0b;
 }
 
 /* Message Dialog */
@@ -2302,12 +2302,12 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .prompt-dialog .modal-dialog-button:first-child {
-  color: #F44336;
+  color: #ef4444;
 }
 
 .prompt-dialog .modal-dialog-button:first-child:active {
   color: white !important;
-  background-color: #F44336;
+  background-color: #ef4444;
 }
 
 .prompt-dialog .modal-dialog-button:last-child {
@@ -2369,7 +2369,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .prompt-dialog-error-label {
-  color: #FBC02D;
+  color: #f59e0b;
 }
 
 /* Polkit Dialog */
@@ -2380,7 +2380,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .polkit-dialog-user-layout .polkit-dialog-user-root-label {
-  color: #FBC02D;
+  color: #f59e0b;
 }
 
 /* Audio selection dialog */
@@ -2394,7 +2394,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .audio-selection-device {
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .audio-selection-device:active, .audio-selection-device:hover, .audio-selection-device:focus {
@@ -2459,7 +2459,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .nm-dialog-scroll-view {
   border: none;
   background-color: rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 8px;
   padding-right: 0;
 }
@@ -2508,7 +2508,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   spacing: 8px;
   padding: 8px 12px;
   margin-bottom: 8em;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .osd-window > * {
@@ -2538,7 +2538,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   -barlevel-height: 4px;
   -barlevel-background-color: rgba(102, 187, 106, 0.3);
   -barlevel-active-background-color: #2dd4bf;
-  -barlevel-overdrive-color: #F44336;
+  -barlevel-overdrive-color: #ef4444;
   -barlevel-overdrive-separator-width: 3px;
   -barlevel-border-width: 0;
 }
@@ -2556,7 +2556,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .osd-monitor-label {
-  border-radius: 16px;
+  border-radius: 4px;
   font-size: 3em;
   font-weight: bold;
   margin: 6px;
@@ -2584,7 +2584,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .resize-popup {
-  border-radius: 16px;
+  border-radius: 4px;
 }
 
 /* App Switcher */
@@ -2594,12 +2594,12 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .switcher-list {
-  border-radius: 18px;
+  border-radius: 4px;
 }
 
 .switcher-list .item-box {
   padding: 8px;
-  border-radius: 10px;
+  border-radius: 4px;
   border: none;
   background-color: transparent;
   color: white;
@@ -2658,7 +2658,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .workspace-switcher-container {
-  border-radius: 16px;
+  border-radius: 4px;
 }
 
 .workspace-switcher {
@@ -2674,7 +2674,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   background-size: 32px;
   border: none;
   background: rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .ws-switcher-active-up,
@@ -2684,7 +2684,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   height: 52px;
   background-color: #2dd4bf;
   border: none;
-  border-radius: 12px;
+  border-radius: 4px;
   color: white;
 }
 
@@ -2699,7 +2699,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   box-shadow: none;
   background-color: rgba(10, 26, 15, 0.88);
   margin: 2px;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 #panel.unlock-screen, #panel.login-screen, #panel:overview {
@@ -2741,7 +2741,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   -minimum-hpadding: 9px;
   transition-duration: 150ms;
   border: 2px solid transparent;
-  border-radius: 9999px;
+  border-radius: 4px;
   margin: 0;
 }
 
@@ -2757,7 +2757,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 #panel .panel-button.clock-display .clock {
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 0 8px !important;
 }
 
@@ -2833,7 +2833,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 #panel Gjs_arcmenu_arcmenu_com_menuButton_Arc_Menu_MenuButton.panel-button .arc-menu-icon,
 #panel Gjs_arcmenu_arcmenu_com_menuButton_ArcMenu_MenuButton.panel-button .arc-menu-icon {
-  border-radius: 9999px;
+  border-radius: 4px;
   width: 31px;
   margin: 2px 0;
 }
@@ -2854,7 +2854,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 #panel Gjs_arcmenu_arcmenu_com_menuButton_ArcMenuMenuButton.panel-button .arcmenu-menu-button {
-  border-radius: 9999px;
+  border-radius: 4px;
   margin: 2px 0;
   padding: 0 7px;
 }
@@ -2878,7 +2878,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 #panel .screencast-indicator,
 #panel .remote-access-indicator {
-  color: #FBC02D;
+  color: #f59e0b;
 }
 
 #appMenu {
@@ -2899,11 +2899,11 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   background-color: rgba(102, 187, 106, 0.35);
   width: 52px;
   height: 52px;
-  border-radius: 0 0 52px 0;
+  border-radius: 0 0 4px 0;
 }
 
 .ripple-box:rtl {
-  border-radius: 0 0 0 52px;
+  border-radius: 0 0 0 4px;
 }
 
 /* OVERVIEW */
@@ -2927,7 +2927,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .window-caption {
   color: white;
   background-color: rgba(25, 25, 25, 0.9);
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 4px 8px;
   box-shadow: none;
   border: none;
@@ -2936,7 +2936,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .window-close, .screenshot-ui-close-button {
   background-color: #242424;
   color: white;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 3px;
   height: 30px;
   width: 30px;
@@ -2958,7 +2958,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .workspace-background {
-  border-radius: 30px;
+  border-radius: 4px;
   background-color: #242424;
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.15);
 }
@@ -2967,7 +2967,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   min-height: 24px;
   padding: 4px 4px;
   width: 320px;
-  border-radius: 9999px;
+  border-radius: 4px;
   selection-background-color: #2dd4bf;
   selected-color: white !important;
   caret-color: rgba(255, 255, 255, 0.7);
@@ -3062,7 +3062,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .search-section-content {
   background-color: rgba(255, 255, 255, 0.12);
-  border-radius: 18px;
+  border-radius: 4px;
   border: none;
   box-shadow: none;
   text-shadow: none;
@@ -3072,7 +3072,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .list-search-result, .search-provider-icon {
-  border-radius: 10px;
+  border-radius: 4px;
   background-color: transparent;
   color: rgba(255, 255, 255, 0.7);
 }
@@ -3081,13 +3081,13 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   color: white;
   background-color: rgba(255, 255, 255, 0.12);
   transition-duration: 200ms;
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .list-search-result:active, .search-provider-icon:active, .list-search-result:checked, .search-provider-icon:checked {
   color: white;
   background-color: rgba(255, 255, 255, 0.3);
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .search-statustext {
@@ -3141,7 +3141,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 #dash .dash-background {
   background-color: rgba(255, 255, 255, 0.2);
-  border-radius: 9999px;
+  border-radius: 4px;
   padding-top: 12px;
   padding-bottom: 12px;
   padding-left: 10px;
@@ -3224,7 +3224,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .dash-label {
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 4px 8px;
   margin: 6px;
   color: white;
@@ -3250,7 +3250,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 /* App Icons */
 .overview-tile, .grid-search-result {
-  border-radius: 30px;
+  border-radius: 4px;
   padding: 12px;
   spacing: 6px;
   transition-duration: 150ms;
@@ -3284,14 +3284,14 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   min-height: 16px;
   color: white;
   background-color: #2dd4bf;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 0.2em 0.4em;
   text-align: center;
 }
 
 .app-folder {
   background-color: rgba(255, 255, 255, 0.04);
-  border-radius: 30px;
+  border-radius: 4px;
 }
 
 .app-folder:focus, .app-folder:hover {
@@ -3324,7 +3324,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .app-folder-dialog {
-  border-radius: 60px;
+  border-radius: 4px;
   border: none;
   background-color: rgba(36, 36, 36, 0.95);
   color: white;
@@ -3388,7 +3388,7 @@ StWidget.focused .app-grid-running-dot {
   height: 32px;
   width: 32px;
   padding: 4px;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .app-folder-dialog .folder-name-container .icon-button > StIcon, .app-folder-dialog .folder-name-container .message-notification-group .message-collapse-button > StIcon, .message-notification-group .app-folder-dialog .folder-name-container .message-collapse-button > StIcon, .app-folder-dialog .folder-name-container .message .message-header .message-expand-button > StIcon, .message .message-header .app-folder-dialog .folder-name-container .message-expand-button > StIcon,
@@ -3444,7 +3444,7 @@ StWidget.focused .app-grid-running-dot {
 .page-indicator .page-indicator-icon {
   width: 10px;
   height: 10px;
-  border-radius: 10px;
+  border-radius: 4px;
   background-color: white;
   transition-duration: 400ms;
 }
@@ -3456,7 +3456,7 @@ StWidget.focused .app-grid-running-dot {
 .system-action-icon {
   background-color: rgba(0, 0, 0, 0.8);
   color: white;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .page-navigation-hint.dnd {
@@ -3467,14 +3467,14 @@ StWidget.focused .app-grid-running-dot {
   background-gradient-start: rgba(255, 255, 255, 0.05);
   background-gradient-end: transparent;
   background-gradient-direction: horizontal;
-  border-radius: 15px 0px 0px 15px;
+  border-radius: 4px 0px 0px 4px;
 }
 
 .page-navigation-hint.previous:ltr, .page-navigation-hint.next:rtl {
   background-gradient-start: transparent;
   background-gradient-end: rgba(255, 255, 255, 0.05);
   background-gradient-direction: horizontal;
-  border-radius: 0px 15px 15px 0px;
+  border-radius: 0px 4px 4px 0px;
 }
 
 .page-navigation-arrow {
@@ -3482,7 +3482,7 @@ StWidget.focused .app-grid-running-dot {
   padding: 18px;
   width: 24px;
   height: 24px;
-  border-radius: 9999px;
+  border-radius: 4px;
   color: white;
   background-color: transparent;
 }
@@ -3534,7 +3534,7 @@ StWidget.focused .app-grid-running-dot {
 .ripple-pointer-location {
   width: 48px;
   height: 48px;
-  border-radius: 24px;
+  border-radius: 4px;
   background-color: rgba(208, 234, 209, 0.3);
   box-shadow: 0 0 2px 2px #addaaf;
 }
@@ -3612,7 +3612,7 @@ StWidget.focused .app-grid-running-dot {
   padding-bottom: 8px;
   font-size: 9.75pt;
   font-weight: 400;
-  color: #FBC02D;
+  color: #f59e0b;
 }
 
 /* Workspace animation */
@@ -3627,15 +3627,15 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .tile-preview-left.on-primary {
-  border-radius: 11px 0 0 0;
+  border-radius: 4px 0 0 0;
 }
 
 .tile-preview-right.on-primary {
-  border-radius: 0 11px 0 0;
+  border-radius: 0 4px 0 0;
 }
 
 .tile-preview-left.tile-preview-right.on-primary {
-  border-radius: 11px 11px 0 0;
+  border-radius: 4px 4px 0 0;
 }
 
 /* On-screen Keyboard */
@@ -3665,7 +3665,7 @@ StWidget.focused .app-grid-running-dot {
   min-width: 2em;
   font-size: 14pt;
   font-weight: bold;
-  border-radius: 10px;
+  border-radius: 4px;
   border: none;
   color: inherit;
   background-color: #152520;
@@ -3728,7 +3728,7 @@ StWidget.focused .app-grid-running-dot {
 
 .keyboard-subkeys {
   color: inherit;
-  -arrow-border-radius: 10px;
+  -arrow-border-radius: 4px;
   -arrow-background-color: rgba(0, 0, 0, 0.45);
   -arrow-border-width: 0;
   -arrow-border-color: transparent;
@@ -3762,14 +3762,14 @@ StWidget.focused .app-grid-running-dot {
   spacing: 4px;
   padding: 0;
   border: none;
-  border-radius: 16px;
+  border-radius: 4px;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.45);
 }
 
 #LookingGlassDialog > #Toolbar {
   padding: 4px 6px;
   border: none;
-  border-radius: 16px 16px 0 0;
+  border-radius: 4px 4px 0 0;
   background-color: #3e3e3e;
   box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.7);
@@ -3789,7 +3789,7 @@ StWidget.focused .app-grid-running-dot {
   padding-left: 12px;
   padding-right: 12px;
   min-height: 22px;
-  border-radius: 10px;
+  border-radius: 4px;
   background-color: transparent;
 }
 
@@ -3862,7 +3862,7 @@ StWidget.focused .app-grid-running-dot {
   min-height: 32px;
   padding: 4px;
   border: none;
-  border-radius: 10px;
+  border-radius: 4px;
   font-size: 9.75pt;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.7);
@@ -3925,7 +3925,7 @@ StWidget.focused .app-grid-running-dot {
 
 .lg-extension {
   border: none;
-  border-radius: 10px;
+  border-radius: 4px;
   background-color: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.7);
   padding: 4px;
@@ -3946,7 +3946,7 @@ StWidget.focused .app-grid-running-dot {
   color: white;
   background: #333333;
   border: none;
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 4px;
   box-shadow: 0 6px 10px rgba(0, 0, 0, 0.32);
 }
@@ -3991,7 +3991,7 @@ StWidget.focused .app-grid-running-dot {
   background-color: #152520;
   border: none;
   box-shadow: 0 6px 10px rgba(0, 0, 0, 0.32);
-  border-radius: 31px;
+  border-radius: 4px;
   padding: 12px;
   padding-bottom: 6px;
   margin-bottom: 4em;
@@ -4013,13 +4013,13 @@ StWidget.focused .app-grid-running-dot {
 .screenshot-ui-type-button {
   min-width: 48px;
   padding: 8px 12px !important;
-  border-radius: 19px;
+  border-radius: 4px;
 }
 
 .screenshot-ui-capture-button {
   width: 36px;
   height: 36px;
-  border-radius: 9999px;
+  border-radius: 4px;
   border: 4px white;
   padding: 2px;
 }
@@ -4027,7 +4027,7 @@ StWidget.focused .app-grid-running-dot {
 .screenshot-ui-capture-button .screenshot-ui-capture-button-circle {
   background-color: white;
   transition-duration: 200ms;
-  border-radius: 9999px;
+  border-radius: 4px;
 }
 
 .screenshot-ui-capture-button .screenshot-ui-capture-button-circle:hover, .screenshot-ui-capture-button .screenshot-ui-capture-button-circle:focus {
@@ -4043,7 +4043,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-capture-button:cast .screenshot-ui-capture-button-circle {
-  background-color: #F44336;
+  background-color: #ef4444;
 }
 
 .screenshot-ui-capture-button:cast:hover .screenshot-ui-capture-button-circle, .screenshot-ui-capture-button:cast:focus .screenshot-ui-capture-button-circle {
@@ -4056,7 +4056,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-shot-cast-container {
   background-color: rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 3px;
   spacing: 3px;
 }
@@ -4093,7 +4093,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-show-pointer-button {
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 8px !important;
 }
 
@@ -4114,7 +4114,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-area-selector-handle {
-  border-radius: 9999px;
+  border-radius: 4px;
   background-color: white;
   box-shadow: 0 1px 3px 2px rgba(0, 0, 0, 0.2);
   width: 24px;
@@ -4135,14 +4135,14 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-window-selector-window-border {
   transition-duration: 200ms;
-  border-radius: 10px;
+  border-radius: 4px;
   border: 6px transparent;
 }
 
 .screenshot-ui-window-selector-check {
   transition-duration: 200ms;
   color: transparent;
-  border-radius: 9999px;
+  border-radius: 4px;
   border-width: 12px;
   icon-size: 24px;
 }
@@ -4182,7 +4182,7 @@ StWidget.focused .app-grid-running-dot {
 .screenshot-ui-tooltip {
   color: white;
   background-color: #242424;
-  border-radius: 9999px;
+  border-radius: 4px;
   padding: 4px 8px;
   text-align: center;
   -y-offset: 24px;
@@ -4438,7 +4438,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .login-dialog-user-list-item {
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 6px;
   color: rgba(255, 255, 255, 0.7);
 }
@@ -4560,7 +4560,7 @@ StWidget.focused .app-grid-running-dot {
   border: none;
   background-color: rgba(25, 25, 25, 0.9);
   color: white;
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 .unlock-dialog-notifications-container .notification.critical,
@@ -4577,7 +4577,7 @@ StWidget.focused .app-grid-running-dot {
   padding: 0 6px;
   color: rgba(25, 25, 25, 0.9);
   background-color: rgba(255, 255, 255, 0.7);
-  border-radius: 99px;
+  border-radius: 4px;
   margin-right: 12px;
 }
 
@@ -4631,7 +4631,7 @@ StWidget.focused .app-grid-running-dot {
   color: white;
   background-color: #2dd4bf;
   box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.25);
-  border-radius: 9999px;
+  border-radius: 4px;
   margin: 2px 3px 5px;
   padding: 0.2em 0.4em;
   font-weight: bold;
@@ -4639,7 +4639,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.top #dash .dash-background {
-  border-radius: 9999px !important;
+  border-radius: 4px !important;
 }
 
 #dashtodockContainer.top.straight-corner #dash, #dashtodockContainer.top.shrink.straight-corner #dash, #dashtodockContainer.top.extended #dash, #dashtodockContainer.top.shrink.extended #dash {
@@ -4665,7 +4665,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.bottom #dash .dash-background {
-  border-radius: 9999px !important;
+  border-radius: 4px !important;
 }
 
 #dashtodockContainer.bottom.straight-corner #dash, #dashtodockContainer.bottom.shrink.straight-corner #dash, #dashtodockContainer.bottom.extended #dash, #dashtodockContainer.bottom.shrink.extended #dash {
@@ -4691,7 +4691,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.left #dash .dash-background {
-  border-radius: 9999px !important;
+  border-radius: 4px !important;
 }
 
 #dashtodockContainer.left.straight-corner #dash, #dashtodockContainer.left.shrink.straight-corner #dash, #dashtodockContainer.left.extended #dash, #dashtodockContainer.left.shrink.extended #dash {
@@ -4717,7 +4717,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.right #dash .dash-background {
-  border-radius: 9999px !important;
+  border-radius: 4px !important;
 }
 
 #dashtodockContainer.right.straight-corner #dash, #dashtodockContainer.right.shrink.straight-corner #dash, #dashtodockContainer.right.extended #dash, #dashtodockContainer.right.shrink.extended #dash {
@@ -5069,19 +5069,19 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .dashtopanelSecondaryMenu {
-  border-radius: 12px !important;
+  border-radius: 4px !important;
 }
 
 #preview-menu {
   margin: 4px !important;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2) !important;
-  border-radius: 12px !important;
+  border-radius: 4px !important;
   padding: 0 !important;
 }
 
 #dashtopanelPreviewScrollview {
   padding: 12px 0 !important;
-  border-radius: 12px !important;
+  border-radius: 4px !important;
   background: #0c0c0c !important;
 }
 
@@ -5183,7 +5183,7 @@ StWidget.focused .app-grid-running-dot {
 .arcmenu-menu-button,
 .arcmenu-button {
   border-width: 0 !important;
-  border-radius: 9999px !important;
+  border-radius: 4px !important;
 }
 
 .cosmic-solid-bg {

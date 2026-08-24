@@ -6,11 +6,11 @@
   "publisher": "osaka-theme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/example/osaka-theme"
+    "url": "https://github.com/lookatitude/osaka-theme"
   },
   "license": "GPL-3.0",
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.60.0"
   },
   "categories": ["Themes"],
   "contributes": {

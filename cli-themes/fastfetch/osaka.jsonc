@@ -16,7 +16,7 @@
   },
   "modules": [
     "title",
-    "separator",
+    "Separator",
     {
       "type": "os",
       "key": "OS"

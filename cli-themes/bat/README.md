@@ -1,7 +1,7 @@
 # bat — Osaka Night
 
-1. `./install.sh -c bat` copies `themes/Osaka.tmTheme` to `~/.config/bat/themes/Osaka.tmTheme`.
-2. **Rebuild bat’s cache** so the theme is registered (required once after install or theme changes):
+1. `./install.sh -c bat` copies `cli-themes/bat/themes/Osaka.tmTheme` to `~/.config/bat/themes/Osaka.tmTheme`. Existing files are saved as `Osaka.tmTheme.osaka-backup.TIMESTAMP` unless `OSAKA_INSTALL_FORCE=1`.
+2. **Theme cache** — `install.sh` runs `bat cache --build` when `bat` is on your PATH. For manual installs or failures, rebuild once after copying the theme:
 
 ```bash
 bat cache --build

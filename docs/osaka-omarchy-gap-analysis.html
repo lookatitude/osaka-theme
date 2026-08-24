@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osaka × Omarchy — Gap Analysis</title>
+<style>
+  :root {
+    --bg: #0a1a0f; --fg: #8fd4b4; --muted: #4a7c6a; --border: #1f3a32;
+    --card: #152520; --accent: #2dd4bf; --accent-soft: #0f2a22;
+    --code-bg: #0a0a0a; --code-fg: #8fd4b4;
+    --note: #14b8a6; --tip: #10b981; --warn: #f59e0b; --danger: #ef4444; --success: #10b981;
+    --shadow: 0 1px 3px rgba(0,0,0,.4);
+    --maxw: 62rem;
+    --lantern: #f59e0b;
+  }
+  :root[data-theme="light"] {
+    --bg:#f4faf7;--fg:#0a1a0f;--muted:#2d4a3f;--border:#c5ddd0;--card:#fff;
+    --accent:#0d9488;--accent-soft:#e6f7f2;--code-bg:#eef5f1;--code-fg:#0a1a0f;
+    --note:#0d9488;--tip:#059669;--warn:#b45309;--danger:#dc2626;--success:#059669;
+    --shadow:0 1px 3px rgba(16,24,40,.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .layout { display: grid; grid-template-columns: 15rem minmax(0,1fr); max-width: 84rem; margin: 0 auto; }
+  aside {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 1.75rem 1rem; border-right: 1px solid var(--border); font-size: .88rem;
+  }
+  .toc-title { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; }
+  aside nav a { display: block; color: var(--muted); text-decoration: none; padding: .25rem 0 .25rem .55rem; border-left: 2px solid transparent; }
+  aside nav a:hover, aside nav a.active { color: var(--accent); border-left-color: var(--accent); }
+  aside nav a.lvl-3 { padding-left: 1.25rem; font-size: .82rem; }
+  main { padding: 2.25rem clamp(1.1rem, 3.5vw, 3rem); max-width: var(--maxw); }
+  .doc-title { font-size: 2rem; line-height: 1.15; margin: 0 0 .35rem; letter-spacing: -.02em; color: #e8fff5; }
+  :root[data-theme="light"] .doc-title { color: var(--fg); }
+  .doc-subtitle { color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+  .doc-meta { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.5rem; }
+  .chip { font-size: .75rem; padding: .2rem .55rem; border-radius: 0; border: 1px solid var(--border); background: var(--card); color: var(--muted); }
+  .chip.ok { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+  .chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  h2 { font-size: 1.4rem; margin: 2.4rem 0 .9rem; scroll-margin-top: 1rem; color: var(--accent); letter-spacing: -.01em; }
+  h3 { font-size: 1.08rem; margin: 1.5rem 0 .6rem; scroll-margin-top: 1rem; }
+  p, li { color: var(--fg); }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--code-bg); padding: .1em .35em; border-radius: 0; }
+  pre { background: var(--code-bg); padding: .9rem 1rem; border: 1px solid var(--border); overflow-x: auto; border-radius: 0; }
+  pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  thead th { background: var(--card); border-bottom: 2px solid var(--border); }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .callout { display: grid; grid-template-columns: 1.4rem 1fr; gap: .55rem; margin: 1.1rem 0; padding: .8rem 1rem; border: 1px solid var(--border); background: var(--card); border-radius: 0; }
+  .callout.note { border-left: 3px solid var(--note); }
+  .callout.tip { border-left: 3px solid var(--tip); }
+  .callout.warn { border-left: 3px solid var(--warn); }
+  .callout.danger { border-left: 3px solid var(--danger); }
+  .callout p:last-child { margin-bottom: 0; }
+  .grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: 1rem 0; }
+  .card { border: 1px solid var(--border); padding: 1rem 1.1rem; background: var(--card); border-radius: 0; }
+  .card h3 { margin: 0 0 .4rem; color: var(--accent); font-size: 1rem; }
+  .card p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .badge { display: inline-block; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; padding: .12rem .4rem; border: 1px solid var(--border); margin-right: .25rem; }
+  .badge.must { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, transparent); }
+  .badge.should { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 50%, transparent); }
+  .badge.nice { color: var(--note); border-color: color-mix(in srgb, var(--note) 50%, transparent); }
+  .badge.have { color: var(--success); border-color: color-mix(in srgb, var(--success) 50%, transparent); }
+  .badge.partial { color: var(--warn); }
+  .badge.missing { color: var(--danger); }
+  .swatch { display: inline-block; width: .85rem; height: .85rem; border: 1px solid var(--border); vertical-align: -0.1em; margin-right: .25rem; }
+  ul.checklist { list-style: none; padding: 0; }
+  ul.checklist li { padding-left: 1.7rem; position: relative; margin: .45rem 0; }
+  ul.checklist li::before { content: "☐"; position: absolute; left: 0; color: var(--muted); }
+  details { border: 1px solid var(--border); padding: .35rem .9rem; margin: .9rem 0; background: var(--card); }
+  summary { cursor: pointer; font-weight: 600; padding: .45rem 0; }
+  .theme-toggle, .export-btn {
+    position: fixed; z-index: 20; background: var(--card); border: 1px solid var(--border);
+    color: var(--fg); padding: .4rem .65rem; cursor: pointer; font-size: .85rem; border-radius: 0;
+  }
+  .theme-toggle { top: 1rem; right: 1rem; }
+  .export-btn { top: 1rem; right: 6.5rem; border-color: var(--accent); color: var(--accent); }
+  .export-btn:hover { background: var(--accent-soft); }
+  .arch { width: 100%; max-width: 40rem; margin: 1rem 0; }
+  .prio { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--lantern); margin-right: .35rem; }
+  @media (max-width: 52rem) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .export-btn { right: 1rem; top: 3.2rem; }
+  }
+  @media print {
+    aside, .theme-toggle, .export-btn { display: none; }
+    .layout { display: block; }
+  }
+</style>
+</head>
+<body>
+<button class="theme-toggle" type="button" onclick="(function(){var r=document.documentElement;var d=r.getAttribute('data-theme')||'dark';r.setAttribute('data-theme',d==='dark'?'light':'dark');})()">◐</button>
+<button class="export-btn" type="button" id="exportPrompt">Copy as prompt</button>
+
+<div class="layout">
+  <aside>
+    <div class="toc-title">On this page</div>
+    <nav id="toc">
+      <a href="#verdict">Verdict</a>
+      <a href="#direction">Direction vs Omarchy</a>
+      <a href="#shell-choice">Shell choice</a>
+      <a href="#coverage">Coverage map</a>
+      <a href="#architecture">Architecture gap</a>
+      <a href="#consistency">Consistency &amp; polish</a>
+      <a href="#performance">Performance</a>
+      <a href="#portability">Install / update / portability</a>
+      <a href="#changes">Necessary changes</a>
+      <a href="#roadmap">Suggested sequence</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="doc">
+      <h1 class="doc-title">Osaka × Omarchy gap analysis</h1>
+      <p class="doc-subtitle">What it takes to get Omarchy-like unified theming and look on <strong>GNOME</strong> (not Hyprland), with a portable install/update story.</p>
+      <div class="doc-meta">
+        <span class="chip warn">● Gap analysis</span>
+        <span class="chip">2026-08-24</span>
+        <span class="chip">Inspiration: basecamp/omarchy</span>
+        <span class="chip ok">Keep GNOME Shell</span>
+      </div>
+    </header>
+
+    <section id="verdict">
+      <h2>Verdict</h2>
+      <div class="callout tip">
+        <div class="ico">→</div>
+        <div>
+          <p><strong>Steal Omarchy’s theming system, not its window manager.</strong> Keep GNOME Shell as the desktop shell. Match Omarchy’s outcomes: one palette, one apply command, sharp minimal chrome, live reload across apps, browser/editor coverage, and wallpapers that fit your monitors.</p>
+          <p>Osaka already has pieces (GTK/Shell, GDM overlay, terminals, rice ports, VS Code). It is missing the <em>orchestration</em> layer and several high-visibility ports. GTK CSS is still Orchis-pill-heavy and duplicated (~40k lines).</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Have</h3><p>GTK2–4 + Shell theme, opt-in GDM gresource, Ghostty/Alacritty/Kitty/OMP, Waybar/Rofi/Dunst/SwayNC/wlogout, bat/btop/delta/fastfetch, nvim + VS Code folder extension, dual-size wallpapers, <code>palette/osaka.yaml</code> generator for terminals/bat.</p></div>
+        <div class="card"><h3>Missing (Omarchy-like)</h3><p><code>osaka-theme-set</code> apply/update/uninstall, template generation for all ports, Chromium/Firefox/Obsidian, icon/cursor packaging story, flat radius pass on GTK/Shell, screenshots, CI beyond ShellCheck, Qt/Kvantum, zsh/fish/tmux/fzf.</p></div>
+        <div class="card"><h3>Fix first</h3><p>Flatten GTK/Shell radius + palette drift; expand generator; add apply CLI with gsettings + reloads; re-pin GDM after upgrades; document “GNOME Omarchy-style” product intent.</p></div>
+      </div>
+    </section>
+
+    <section id="direction">
+      <h2>Direction vs Omarchy</h2>
+      <p>Omarchy ([basecamp/omarchy](https://github.com/basecamp/omarchy)) is an opinionated Arch desktop centered on <strong>Hyprland</strong>, with a theme directory + <code>omarchy-theme-set</code> that stages configs, renders templates from <code>colors.toml</code>, swaps atomically into <code>current/theme</code>, then retints terminals, browser, VS Code, Obsidian, Waybar, btop, GNOME dark/icons, etc.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Omarchy idea</th><th>GNOME-Osaka equivalent</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Hyprland + Waybar chrome</td><td>GNOME Shell top bar + optional Waybar only if you run a hybrid; default = Shell panel themed via User Themes</td><td><span class="badge partial">Partial</span> Shell theme exists; not Omarchy-flat</td></tr>
+            <tr><td><code>colors.toml</code> → templates</td><td><code>palette/osaka.yaml</code> → all ports (GTK tokens, VS Code, rice, OMP, nvim)</td><td><span class="badge partial">Partial</span> only terminals + bat generated</td></tr>
+            <tr><td><code>omarchy-theme-set</code></td><td><code>scripts/osaka-theme-set</code> / <code>install.sh --apply</code></td><td><span class="badge missing">Missing</span></td></tr>
+            <tr><td>Sharp corners (WM aesthetic)</td><td>GTK/Shell/GDM <code>border-radius: 0–4px</code> (keep circular radios/switches)</td><td><span class="badge missing">Missing</span> ~110 large radii in Shell alone</td></tr>
+            <tr><td>Browser theme color</td><td>Chromium policy / Firefox theme</td><td><span class="badge missing">Missing</span></td></tr>
+            <tr><td>VS Code / Cursor setter</td><td>Folder extension install only (no “set active theme” helper)</td><td><span class="badge partial">Partial</span></td></tr>
+            <tr><td>Background cycling</td><td>Sized wallpapers + gsettings helper</td><td><span class="badge partial">Partial</span> files exist; no apply UX</td></tr>
+            <tr><td>GDM / login</td><td><code>scripts/install-gdm.sh</code> (opt-in, root)</td><td><span class="badge have">Have</span> fragile on package upgrade</td></tr>
+            <tr><td>Icon theme peer</td><td><code>index.theme</code> suggests Tela-circle-dark / Vimix-dark</td><td><span class="badge partial">Peer only</span> not shipped/installed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="shell-choice">
+      <h2>Shell choice (desktop vs CLI)</h2>
+      <div class="callout note">
+        <div class="ico">i</div>
+        <div>
+          <p><strong>Desktop shell:</strong> Stay on <strong>GNOME Shell</strong>. Do not migrate Osaka’s product identity to Hyprland/Sway to “be Omarchy.” Use User Themes + Osaka Shell CSS + GDM overlay for greeter. Rice ports (Waybar/Rofi/…) stay optional for people who already run those tools under GNOME or Hyprland.</p>
+          <p><strong>CLI shell:</strong> Optional later ports for zsh/fish prompt (beyond Oh My Posh), tmux, fzf — nice-to-have, not required for the Omarchy look on GNOME.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage">
+      <h2>Coverage map</h2>
+      <h3>Present</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Surface</th><th>Path</th><th>Maturity</th></tr></thead>
+          <tbody>
+            <tr><td>Cinnamon</td><td><code>…/cinnamon/cinnamon.css</code> (~2.4k lines)</td><td><span class="badge missing">Partial</span> 31× <code>#66BB6A</code>; 0× Osaka emerald</td></tr>
+            <tr><td>GTK 2/3/4 + Metacity + xfwm</td><td><code>themes/gnome/Osaka-Green-Dark-Compact/</code></td><td><span class="badge partial">Partial</span> works; Orchis radius/palette debt</td></tr>
+            <tr><td>GNOME Shell</td><td><code>…/gnome-shell/gnome-shell.css</code> (5.2k lines)</td><td><span class="badge partial">Partial</span></td></tr>
+            <tr><td>GDM greeter</td><td><code>themes/gdm/</code> + <code>scripts/install-gdm.sh</code></td><td><span class="badge have">Usable</span> opt-in; upgrade-fragile</td></tr>
+            <tr><td>Ghostty / Alacritty / Kitty</td><td><code>terminal-themes/</code></td><td><span class="badge have">Complete</span> generated</td></tr>
+            <tr><td>Oh My Posh</td><td><code>terminal-themes/oh-my-posh/</code></td><td><span class="badge partial">Hand</span> not in generator</td></tr>
+            <tr><td>Waybar / Rofi / Dunst / SwayNC / wlogout</td><td><code>app-themes/</code></td><td><span class="badge partial">Partial</span> style only; Waybar already <code>border-radius: 0</code></td></tr>
+            <tr><td>bat / btop / delta / fastfetch</td><td><code>cli-themes/</code></td><td><span class="badge have">Mostly complete</span></td></tr>
+            <tr><td>Neovim</td><td><code>editor-themes/nvim/colors/osaka.lua</code></td><td><span class="badge partial">Hand</span> not generated</td></tr>
+            <tr><td>VS Code / Cursor</td><td><code>vscode-themes/osaka-night/</code> (~79 workbench colors, 30 token groups)</td><td><span class="badge partial">Partial</span> thin vs marketplace themes</td></tr>
+            <tr><td>Wallpapers</td><td>source + 2560×1440 + 5120×1440</td><td><span class="badge have">Sized</span></td></tr>
+            <tr><td>Screenshots</td><td><code>screenshots/</code></td><td><span class="badge missing">Stub</span> README only</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Missing (priority for Omarchy-feel on GNOME)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Port / capability</th><th>Priority</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Theme apply CLI (<code>osaka-theme-set</code>): gsettings gtk/icon/cursor/color-scheme, wallpaper, reload terminals, set VS Code theme</td><td><span class="badge must">Must</span></td><td>Core Omarchy UX; without it install is copy-only</td></tr>
+            <tr><td>Palette → VS Code / nvim / OMP / rice / GTK CSS variables</td><td><span class="badge must">Must</span></td><td>Consistency + one-knob updates</td></tr>
+            <tr><td>Flatten decorative border-radius (GTK3/4 + Shell + GDM)</td><td><span class="badge must">Must</span></td><td>Omarchy/Hyprland-inspired sharp look on GNOME</td></tr>
+            <tr><td>Chromium / Chrome / Brave theme color (+ optional Firefox)</td><td><span class="badge should">Should</span></td><td>High visibility in daily use</td></tr>
+            <tr><td>Obsidian theme or CSS snippet</td><td><span class="badge should">Should</span></td><td>Omarchy ships this</td></tr>
+            <tr><td>Uninstall + update + version stamp</td><td><span class="badge should">Should</span></td><td>Portable multi-machine story</td></tr>
+            <tr><td>Icon/cursor install helpers (or document AUR/Flatpak peers)</td><td><span class="badge should">Should</span></td><td><code>index.theme</code> already names Tela / Vimix</td></tr>
+            <tr><td>Qt5/6 / Kvantum</td><td><span class="badge nice">Nice</span></td><td>Mixed DE apps</td></tr>
+            <tr><td>zsh/fish/tmux/fzf/lazygit</td><td><span class="badge nice">Nice</span></td><td>CLI shell polish</td></tr>
+            <tr><td>Plymouth / SDDM</td><td><span class="badge nice">Nice</span></td><td>Wrong greeter for GNOME (you have GDM)</td></tr>
+            <tr><td>GTK SCSS source + compile</td><td><span class="badge should">Should</span></td><td>Maintainability of 4× ~8.7k CSS files</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture gap</h2>
+      <p>Target shape (Omarchy pattern, GNOME host):</p>
+<svg class="arch" viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Osaka theme pipeline">
+  <rect width="520" height="280" fill="#0a1a0f"/>
+  <rect x="20" y="20" width="140" height="48" fill="#152520" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="90" y="48" text-anchor="middle" fill="#8fd4b4" font-size="12" font-family="ui-sans-serif,system-ui">palette/osaka.yaml</text>
+  <path d="M90 68 v28" stroke="#4a7c6a" stroke-width="1.5"/>
+  <rect x="20" y="96" width="140" height="48" fill="#152520" stroke="#10b981" stroke-width="1.5"/>
+  <text x="90" y="124" text-anchor="middle" fill="#8fd4b4" font-size="12" font-family="ui-sans-serif,system-ui">generate-*.py</text>
+  <path d="M160 120 h40" stroke="#4a7c6a" stroke-width="1.5"/>
+  <rect x="200" y="20" width="140" height="220" fill="#152520" stroke="#1f3a32" stroke-width="1.5"/>
+  <text x="270" y="44" text-anchor="middle" fill="#2dd4bf" font-size="11" font-family="ui-sans-serif,system-ui">theme artifacts</text>
+  <text x="270" y="68" text-anchor="middle" fill="#6ba68a" font-size="10" font-family="ui-sans-serif,system-ui">GTK / Shell / GDM</text>
+  <text x="270" y="88" text-anchor="middle" fill="#6ba68a" font-size="10" font-family="ui-sans-serif,system-ui">terminals / editors</text>
+  <text x="270" y="108" text-anchor="middle" fill="#6ba68a" font-size="10" font-family="ui-sans-serif,system-ui">rice / CLI / browser</text>
+  <text x="270" y="128" text-anchor="middle" fill="#6ba68a" font-size="10" font-family="ui-sans-serif,system-ui">wallpapers</text>
+  <path d="M340 120 h40" stroke="#4a7c6a" stroke-width="1.5"/>
+  <rect x="380" y="72" width="120" height="96" fill="#1f3a32" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440" y="108" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="ui-sans-serif,system-ui">osaka-theme-set</text>
+  <text x="440" y="128" text-anchor="middle" fill="#8fd4b4" font-size="9" font-family="ui-sans-serif,system-ui">gsettings + reload</text>
+  <text x="440" y="146" text-anchor="middle" fill="#8fd4b4" font-size="9" font-family="ui-sans-serif,system-ui">(+ optional GDM)</text>
+  <text x="90" y="180" text-anchor="middle" fill="#f59e0b" font-size="10" font-family="ui-sans-serif,system-ui">today: partial</text>
+  <text x="270" y="260" text-anchor="middle" fill="#4a7c6a" font-size="10" font-family="ui-sans-serif,system-ui">install.sh copies files only</text>
+  <text x="440" y="200" text-anchor="middle" fill="#ef4444" font-size="10" font-family="ui-sans-serif,system-ui">MISSING</text>
+</svg>
+      <ul>
+        <li>Today: <code>install.sh</code> copies into <code>~</code>; user manually picks theme in Tweaks / editor.</li>
+        <li>Omarchy: one command activates everything and reloads live processes.</li>
+        <li>Gap: no <code>current/theme</code> symlink model, no hooks, no browser/editor setters, generator incomplete.</li>
+      </ul>
+    </section>
+
+    <section id="consistency">
+      <h2>Consistency &amp; polish</h2>
+      <ul>
+        <li><span class="swatch" style="background:#2dd4bf"></span>Emerald / jade used widely, but Material leftovers remain (<code>#66BB6A</code> in ~8 files historically; Shell still carries generic neutrals in places).</li>
+        <li><code>gtk.css</code> ≡ <code>gtk-dark.css</code> for GTK3 and GTK4 (byte-identical duplicates): 2× maintenance and install cost for no gain.</li>
+        <li>Border-radius: Waybar already sharp (<code>0</code>); GTK4 still ~43× <code>9999px</code> pills + ~104 large radii; Shell ~110 large radii. Opposite of Omarchy sharp aesthetic.</li>
+        <li>VS Code theme is thin (79 colors / 30 token groups): fine starter, not “marketplace complete.”</li>
+        <li>Icon/cursor peers named but not installed by scripts.</li>
+        <li>Dual-monitor wallpapers exist; no one-shot gsettings apply for session + GDM together.</li>
+      </ul>
+    </section>
+
+    <section id="performance">
+      <h2>Performance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Issue</th><th>Evidence</th><th>Impact</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Huge hand-edited GTK CSS</td><td>~8.7k lines × 4 files (~35k) + 5.2k Shell</td><td>Slow edits, large installs, high regression risk</td><td>SCSS/source + build, or single dark stylesheet + symlink</td></tr>
+            <tr><td>Duplicate dark/light CSS</td><td><code>gtk.css</code> == <code>gtk-dark.css</code></td><td>Wasted disk/IO</td><td>One file + symlink or generate</td></tr>
+            <tr><td>Asset bulk</td><td>~66 XPM + 161 SVG + 256 PNG under GNOME theme (~3.1M)</td><td>Clone/install size</td><td>Drop unused WM sets (xfwm/cinnamon) from default component; keep optional</td></tr>
+            <tr><td>GDM gresource</td><td>Custom build embeds 5120 wallpaper (~2MB+); stock ~585k</td><td>Greeter memory; upgrades wipe custom file</td><td>Keep opt-in; post-upgrade hook; optional lower-res GDM bg</td></tr>
+            <tr><td>Runtime</td><td>Noise textures / heavy shadows in Orchis lineage</td><td>Compositor cost on blur+transparency</td><td>Prefer opaque panels; drop noise where unused</td></tr>
+            <tr><td>CI</td><td>ShellCheck only</td><td>No CSS/palette regression signal</td><td>Palette drift check + generator dry-run in CI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <div class="ico">!</div>
+        <div><p>Live check: system <code>gnome-shell-theme.gresource</code> may be back at stock size after package upgrades — re-run <code>sudo ./scripts/install-gdm.sh</code> when greeter reverts.</p></div>
+      </div>
+    </section>
+
+    <section id="portability">
+      <h2>Install / update / portability</h2>
+      <ul>
+        <li><strong>Have:</strong> componentized <code>install.sh</code>, backups, VS Code extension path hygiene, docs, opt-in GDM.</li>
+        <li><strong>Missing:</strong> <code>--uninstall</code>, <code>--update</code> / idempotent re-apply, version file under <code>~/.local/share/osaka-theme/</code>, Flatpak GTK overrides (<code>flatpak override --user --filesystem=xdg-data/themes:ro</code> + theme env), Snap notes, Fedora/Ubuntu path docs beyond Arch assumptions.</li>
+        <li><strong>Other machine breaks when:</strong> User Themes extension missing; icon/cursor peers absent; Nerd Font not installed; GDM script Arch-path only; rice apps not installed; Cursor vs VS Code path differs (partially handled).</li>
+      </ul>
+    </section>
+
+    <section id="changes">
+      <h2>Necessary changes</h2>
+      <p>Ordered. Codes: <span class="badge must">Must</span> ship for Omarchy-feel on GNOME · <span class="badge should">Should</span> · <span class="badge nice">Nice</span></p>
+      <ol class="checklist" style="list-style: decimal; padding-left: 1.25rem;">
+        <li style="padding-left:0"><span class="prio">C1</span> <span class="badge must">Must</span> Product framing: “Osaka = Omarchy-style theming for GNOME” in README (keep Shell; Hyprland ports optional).</li>
+        <li style="padding-left:0"><span class="prio">C2</span> <span class="badge must">Must</span> Flatten decorative radii in GTK3/4 + gnome-shell + GDM overlay (0–4px; preserve radios/switches/avatars).</li>
+        <li style="padding-left:0"><span class="prio">C3</span> <span class="badge must">Must</span> Finish palette purge: no Material greens / random <code>#212121</code>; tokens from <code>palette/osaka.yaml</code> + <code>docs/osaka-palette.md</code>.</li>
+        <li style="padding-left:0"><span class="prio">C4</span> <span class="badge must">Must</span> Expand generator: VS Code JSON, nvim lua tokens, OMP, Waybar/Rofi/Dunst/SwayNC/wlogout CSS vars, optional Chromium RGB file.</li>
+        <li style="padding-left:0"><span class="prio">C5</span> <span class="badge must">Must</span> Add <code>scripts/osaka-theme-set</code>: set gtk-theme, icon, cursor, color-scheme, wallpaper(s), reload terminals, point editors at Osaka Night; optional <code>--gdm</code>.</li>
+        <li style="padding-left:0"><span class="prio">C6</span> <span class="badge should">Should</span> Deduplicate GTK dark CSS (symlink or generate once); consider dropping xfwm/cinnamon from default <code>gnome</code> component.</li>
+        <li style="padding-left:0"><span class="prio">C7</span> <span class="badge should">Should</span> <code>install.sh --uninstall</code> + version stamp + post-upgrade GDM note/hook.</li>
+        <li style="padding-left:0"><span class="prio">C8</span> <span class="badge should">Should</span> Browser + Obsidian ports; icon/cursor install helpers or documented peer packages.</li>
+        <li style="padding-left:0"><span class="prio">C9</span> <span class="badge should">Should</span> Enrich VS Code token coverage; add real screenshots for GitHub.</li>
+        <li style="padding-left:0"><span class="prio">C10</span> <span class="badge should">Should</span> CI: generate dry-run + forbid banned hex + ShellCheck.</li>
+        <li style="padding-left:0"><span class="prio">C11</span> <span class="badge nice">Nice</span> Qt/Kvantum, tmux/fzf/lazygit, fish/zsh beyond OMP.</li>
+        <li style="padding-left:0"><span class="prio">C12</span> <span class="badge nice">Nice</span> Long-term: GTK SCSS pipeline (Orchis-style) so Osaka is a patch set, not a 40k-line fork.</li>
+      </ol>
+    </section>
+
+    <section id="roadmap">
+      <h2>Suggested sequence</h2>
+      <div class="grid">
+        <div class="card"><h3>Wave 1 — Look</h3><p>C2 + C3 + dual-screen wallpaper apply. Visual QA on DP-4 5120×1440 and DP-3 2560×1440. Re-run GDM install.</p></div>
+        <div class="card"><h3>Wave 2 — System</h3><p>C4 + C5 + C1. One command makes any Arch (then Fedora) box feel Osaka end-to-end.</p></div>
+        <div class="card"><h3>Wave 3 — Portability</h3><p>C6–C10. Uninstall, peers, browser/Obsidian, CI, screenshots.</p></div>
+        <div class="card"><h3>Wave 4 — Depth</h3><p>C11–C12. Extra ports + SCSS maintainability.</p></div>
+      </div>
+
+      <details>
+        <summary>Align with existing Guild goal</summary>
+        <p><code>G-osaka-flat-dual-screen</code> already covers flatten + dual-screen + palette polish (AC-1…AC-5). This analysis <strong>extends</strong> it with Omarchy-style apply CLI and missing ports. Next planning step: approve an expanded goal or initiative spanning Waves 1–2, then <code>/guild:plan</code>.</p>
+      </details>
+
+      <div class="callout tip">
+        <div class="ico">→</div>
+        <div><p>If you want to proceed: approve Wave 1 (look) or Waves 1–2 (look + theme-set). I will turn that into a Guild plan / build next — not before approval.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('#toc a'));
+  var map = {};
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (l) { l.classList.remove('active'); });
+        if (map[e.target.id]) map[e.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+
+  document.getElementById('exportPrompt').onclick = function () {
+    var text = [
+      'Implement Osaka as Omarchy-style theming on GNOME (keep GNOME Shell, not Hyprland).',
+      '',
+      'Must:',
+      'C1 Product framing in README.',
+      'C2 Flatten decorative border-radius in GTK3/4 + gnome-shell + GDM (0-4px; keep circular radios/switches).',
+      'C3 Purge Material leftover colors; align to palette/osaka.yaml.',
+      'C4 Expand generator to VS Code, nvim, OMP, rice CSS, chromium.theme.',
+      'C5 Add scripts/osaka-theme-set (gsettings + wallpaper + reloads + optional --gdm).',
+      '',
+      'Should: C6 dedupe GTK CSS / slim default gnome component; C7 uninstall+version; C8 browser+Obsidian+icon helpers; C9 richer VS Code + screenshots; C10 CI palette/generator checks.',
+      '',
+      'Nice: C11 Qt/tmux/fzf; C12 GTK SCSS pipeline.',
+      '',
+      'Reference: docs/osaka-omarchy-gap-analysis.html and existing goal G-osaka-flat-dual-screen.',
+      'Start with Wave 1 unless told otherwise.'
+    ].join('\n');
+    navigator.clipboard.writeText(text).then(function () {
+      var b = document.getElementById('exportPrompt');
+      var old = b.textContent;
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = old; }, 1200);
+    });
+  };
+})();
+</script>
+</body>
+</html>

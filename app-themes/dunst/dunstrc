@@ -4,7 +4,13 @@
 [global]
     monitor = 0
     follow = mouse
-    geometry = "360x8-24+48"
+    # Dunst 1.9+ — replaces legacy geometry (kept below for older releases)
+    width = (0, 360)
+    height = (5, 800)
+    origin = top-right
+    offset = (24, 48)
+    # Legacy Dunst: uncomment geometry if your build ignores width/height/origin/offset
+    # geometry = "360x8-24+48"
     indicate_hidden = yes
     shrink = no
     transparency = 0
@@ -38,7 +44,7 @@
     always_run_script = true
     title = Dunst
     class = Dunst
-    corner_radius = 10
+    corner_radius = 4
 
 [urgency_low]
     background = "#152520"

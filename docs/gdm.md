@@ -1,23 +1,66 @@
 # GDM (login screen) theming
 
-Osaka does **not** yet ship an automated GDM theme install. GNOME’s login greeter is loaded from system packages (`gdm`, `gnome-shell`) and updates can overwrite manual changes. Treat any login-screen customization as **advanced** and **distribution-specific**.
+Osaka ships an **opt-in** greeter install under [`themes/gdm/`](../themes/gdm/) and [`scripts/install-gdm.sh`](../scripts/install-gdm.sh). It is **not** run by `./install.sh` (user directories only). Treat login-screen changes as **advanced** and **distribution-specific**.
+
+Validated against **Arch + GNOME Shell / GDM 50** (`/usr/share/gnome-shell/gnome-shell-theme.gresource`).
+
+Session activation (GTK + wallpaper) is separate: `./scripts/osaka-theme-set`. Greeter styling still needs this sudo path.
+
+## Dual-screen wallpaper
+
+GDM paints **one** background on every monitor (`#lockDialogGroup`, `background-size: cover`). There is no true per-monitor wallpaper. Session `gsettings` likewise uses one image with zoom/cover on multi-monitor setups.
+
+| Asset | Size | Use |
+|-------|------|-----|
+| [`wallpapers/osaka-jade-5120x1440.jpg`](../wallpapers/osaka-jade-5120x1440.jpg) | 5120×1440 | GDM + ultrawide primary / `osaka-theme-set` default |
+| [`wallpapers/osaka-jade-2560x1440.jpg`](../wallpapers/osaka-jade-2560x1440.jpg) | 2560×1440 | 16:9 session wallpaper |
+| [`wallpapers/osaka-jade-bg-2.jpg`](../wallpapers/osaka-jade-bg-2.jpg) | 3072×1536 | Source art |
+
+Install embeds the **5120×1440** image. On a 16:9 secondary, cover shows a sensible center crop (house / login-friendly dark zone).
+
+## Install
+
+```bash
+# After ./install.sh -c gnome,wallpapers (and optional ./scripts/osaka-theme-set):
+sudo ./scripts/install-gdm.sh
+
+# Or from the activator:
+./scripts/osaka-theme-set --gdm
+```
+
+What it does:
+
+1. Backs up stock theme once to `gnome-shell-theme.gresource.default` (if unmodified)
+2. Extracts stock CSS, appends [`themes/gdm/gnome-shell.css`](../themes/gdm/gnome-shell.css)
+3. Embeds the ultrawide wallpaper as `background`
+4. Compiles and installs over `/usr/share/gnome-shell/gnome-shell-theme.gresource`
+
+Then **log out**, reboot, or `sudo systemctl restart gdm` (ends graphical sessions) to see the greeter.
+
+### After package upgrades
+
+Updates to `gnome-shell` / `gdm` often restore the stock gresource. Re-run:
+
+```bash
+sudo ./scripts/install-gdm.sh
+```
+
+### Rollback
+
+```bash
+sudo ./scripts/install-gdm.sh --rollback
+# or:
+sudo cp -f /usr/share/gnome-shell/gnome-shell-theme.gresource.default \
+           /usr/share/gnome-shell/gnome-shell-theme.gresource
+```
+
+`./install.sh --uninstall` does **not** roll back GDM.
 
 ## Why this is fragile
 
-- GDM uses its own `gnome-shell` stylesheet baked into `gnome-shell-theme.gresource` (path varies by distro).
-- Replacing or overlaying that resource requires root, a matching GNOME version, and often rebuilding `gresource` after upgrades.
-- Wayland/X11 and GNOME major versions change Shell internals; CSS that works on one release may need tweaks on the next.
-
-## Recommended phased approach
-
-1. **Document and match visually first** — Align greeter colors mentally with [`osaka-palette.md`](osaka-palette.md); optional wallpaper via distro settings where supported.
-2. **Research your distro’s method** — Fedora, Arch, and Debian/Ubuntu families differ (paths, `update-alternatives`, AUR helpers, etc.). Prefer upstream wiki steps for your OS.
-3. **Artifacts in-repo (future)** — When validated, add minimal CSS under `themes/gdm/` and an **opt-in** `scripts/install-gdm.sh` that:
-   - Requires `sudo`
-   - Backs up the stock resource
-   - Prints exact rollback commands
-
-Until that exists, do **not** assume `install.sh` configures GDM.
+- GDM’s stylesheet lives in a system `gresource`; upgrades overwrite it.
+- Needs root and a matching GNOME major version; CSS selectors can drift between releases.
+- Wayland/X11 and greeter internals differ by distro (Ubuntu may use alternate gresource paths — this script targets the Arch/standard Shell path).
 
 ## Blur-related note
 

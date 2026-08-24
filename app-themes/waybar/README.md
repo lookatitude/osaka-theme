@@ -2,18 +2,21 @@
 
 ## Install (with `./install.sh -c waybar`)
 
-Copies `style.css` to `~/.config/waybar/style.css` (overwrites). Back up your file first if needed.
+Copies `style.css` to `~/.config/waybar/style.css`. Existing files are backed up with a `.osaka-backup.TIMESTAMP` suffix unless `OSAKA_INSTALL_FORCE=1`.
+
+Also installs [`examples/waybar/config.jsonc`](../../examples/waybar/config.jsonc) as `~/.config/waybar/config.osaka.example.jsonc` (always refreshed from the repo). **Merge** fields into your real `config` / `config.jsonc`; the installer does not replace your live config.
 
 ## Manual setup
 
 1. Copy `style.css` to `~/.config/waybar/style.css`.
-2. In `~/.config/waybar/config` or `config.jsonc`, set:
+2. Optionally copy `examples/waybar/config.jsonc` as a starting layout (Hyprland workspaces preset).
+3. In `~/.config/waybar/config` or `config.jsonc`, set:
 
 ```json
 "style": "~/.config/waybar/style.css"
 ```
 
-3. Restart Waybar (or your compositor session).
+4. Restart Waybar (or your compositor session).
 
 ## Customizing modules
 

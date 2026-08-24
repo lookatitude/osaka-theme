@@ -1,0 +1,70 @@
+{
+  "schema_version": "guild.task_group.v1",
+  "id": "TG-osaka-omarchy-gnome",
+  "title": "Omarchy-on-GNOME implementation tasks",
+  "source_goal_id": "G-osaka-omarchy-gnome",
+  "tasks": [
+    {
+      "id": "T-1",
+      "title": "Audit radii and palette drift (GTK, Shell, Cinnamon)",
+      "depends_on": [],
+      "validation": [
+        "Hotspots documented: Shell/GTK 9999px counts, Cinnamon #66BB6A instances, GTK error/warning hexes.",
+        "Circular widgets to preserve identified."
+      ],
+      "owner": "frontend"
+    },
+    {
+      "id": "T-2",
+      "title": "Flatten decorative border-radius (GTK3/4, Shell, GDM)",
+      "depends_on": ["T-1"],
+      "validation": ["AC-2: decorative radii 0–4px; switches/radios still round."],
+      "owner": "frontend"
+    },
+    {
+      "id": "T-3",
+      "title": "Palette purge: Shell, GTK, Cinnamon",
+      "depends_on": ["T-1"],
+      "validation": ["AC-3, AC-6: no #66BB6A in Shell/Cinnamon; destructive/warning on palette."],
+      "owner": "frontend"
+    },
+    {
+      "id": "T-4",
+      "title": "Dual-screen wallpapers + GDM overlay sync",
+      "depends_on": ["T-2", "T-3"],
+      "validation": ["AC-1, AC-5: sized wallpapers; GDM reinstall verified."],
+      "owner": "devops"
+    },
+    {
+      "id": "T-5",
+      "title": "Expand palette/osaka.yaml and generator",
+      "depends_on": ["T-1"],
+      "validation": ["AC-7: UI tokens in yaml; VS Code/nvim/OMP or rice generated or CI-checked."],
+      "owner": "tooling-engineer"
+    },
+    {
+      "id": "T-6",
+      "title": "Add osaka-theme-set + install --activate",
+      "depends_on": ["T-5"],
+      "validation": ["One command sets gsettings + wallpaper + reloads terminals/editors."],
+      "owner": "devops"
+    },
+    {
+      "id": "T-7",
+      "title": "Flatpak overrides + uninstall/update install story",
+      "depends_on": ["T-6"],
+      "validation": ["AC-8: Flatpak GTK theming documented or scripted; uninstall/update path exists."],
+      "owner": "devops"
+    },
+    {
+      "id": "T-8",
+      "title": "Rice ports + visual QA (dual monitors)",
+      "depends_on": ["T-2", "T-3"],
+      "validation": ["AC-4: rice tokens aligned; DP-3/DP-4 visual check."],
+      "owner": "qa"
+    }
+  ],
+  "acceptance_criteria_ids": ["AC-1", "AC-2", "AC-3", "AC-4", "AC-5", "AC-6", "AC-7", "AC-8"],
+  "project_scope": ["osaka-theme"],
+  "team_ref": null
+}

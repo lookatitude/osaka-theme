@@ -1,0 +1,102 @@
+/* Osaka GDM / lock-screen overlay
+ * Appended to stock GNOME Shell CSS when building gnome-shell-theme.gresource.
+ * GDM cannot load ~/.themes — this overlay is the greeter source of truth.
+ */
+
+/* Dual-monitor note: one image, cover-fitted per monitor.
+ * Master wallpaper is 5120x1440 (ultrawide primary); secondary 16:9 gets a center crop.
+ */
+#lockDialogGroup {
+  background-color: #0a1a0f;
+  background-image: url("resource:///org/gnome/shell/theme/background");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.screen-shield-background {
+  background: #0a1a0f;
+  background-image: url("resource:///org/gnome/shell/theme/background");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.login-dialog,
+.unlock-dialog {
+  border: none;
+  background-color: transparent;
+}
+
+.login-dialog StEntry,
+.unlock-dialog StEntry {
+  selection-background-color: #2dd4bf;
+  selected-color: #0a1a0f !important;
+  caret-color: #8fd4b4;
+  color: #8fd4b4;
+  background-color: rgba(21, 37, 32, 0.85);
+  margin: 2px 6px 6px;
+  border: 2px solid transparent !important;
+  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.24), 0 5px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.login-dialog StEntry:focus,
+.unlock-dialog StEntry:focus {
+  color: #8fd4b4;
+  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.2), 0 5px 8px rgba(0, 0, 0, 0.08) !important;
+  border: 2px solid #2dd4bf !important;
+}
+
+.login-dialog .modal-dialog-button:default,
+.unlock-dialog .modal-dialog-button:default {
+  color: #0a1a0f;
+  background-color: #2dd4bf;
+  border-color: transparent;
+}
+
+.login-dialog .modal-dialog-button:default:hover,
+.login-dialog .modal-dialog-button:default:focus,
+.unlock-dialog .modal-dialog-button:default:hover,
+.unlock-dialog .modal-dialog-button:default:focus {
+  color: #0a1a0f;
+  background-color: #10b981;
+  border-color: transparent;
+}
+
+.login-dialog .cancel-button,
+.login-dialog .switch-user-button,
+.login-dialog .login-dialog-session-list-button,
+.unlock-dialog .cancel-button,
+.unlock-dialog .switch-user-button,
+.unlock-dialog .login-dialog-session-list-button {
+  background-color: rgba(31, 58, 50, 0.9);
+  color: #8fd4b4;
+}
+
+.unlock-dialog-notifications-container .notification,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source {
+  background-color: rgba(21, 37, 32, 0.92);
+  color: #8fd4b4;
+  border-radius: 4px;
+}
+
+.unlock-dialog-notifications-container .notification.critical,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source.critical {
+  background-color: rgba(31, 58, 50, 0.95);
+}
+
+#unlockDialogNotifications StButton#vhandle:active,
+#unlockDialogNotifications StButton#hhandle:active {
+  background-color: rgba(45, 212, 191, 0.5);
+}
+
+#panel.login-screen,
+#panel.unlock-screen {
+  background-color: transparent;
+}
+
+#panel.login-screen .panel-corner,
+#panel.unlock-screen .panel-corner {
+  -panel-corner-opacity: 0;
+}

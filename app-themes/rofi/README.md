@@ -4,6 +4,10 @@
 
 `./install.sh -c rofi` copies `osaka.rasi` to `~/.config/rofi/osaka.rasi`.
 
+## Wayland
+
+On Wayland compositors (Sway, Hyprland, etc.), use a **Wayland-enabled** Rofi build (commonly packaged as `rofi-wayland`) so the launcher runs as a layer-shell surface instead of XWayland. Install the package your distro provides, then use the same `-theme osaka` flags.
+
 ## Launch
 
 ```bash

@@ -1,0 +1,23 @@
+{
+  "schema_version": "guild.goal.v1",
+  "id": "G-osaka-omarchy-gnome",
+  "title": "Omarchy-style unified theming on GNOME",
+  "problem": "Osaka has broad port coverage but lacks Omarchy-like orchestration (one apply command, palette-driven generation, portable install). GTK/Shell/Cinnamon still carry Orchis pill radii and Material palette debt; Flatpak apps and greeter activation are manual; dual-screen assets exist without a unified apply path.",
+  "outcome": "A shareable Osaka pack that looks and behaves like Omarchy theming on GNOME Shell: sharp minimal chrome, one canonical palette, one apply/update story, sized wallpapers for dual monitors, and consistent colors across GTK, Shell, GDM, editors, rice ports, and Flatpak GTK apps.",
+  "validation": [
+    "AC-1 through AC-8 from .guild/define/osaka-flat-dual-screen.json (wallpapers, flatten, palette, rice, GDM, Cinnamon, generator, portability).",
+    "docs/osaka-omarchy-gap-analysis.html change list C1–C5 treated as Wave 1–2 scope for planning."
+  ],
+  "execution": [
+    "Wave 1: flatten radii + palette purge (GTK, Shell, Cinnamon, GDM) + dual-screen wallpaper apply.",
+    "Wave 2: expand palette generator + osaka-theme-set CLI + install --activate and Flatpak overrides.",
+    "Wave 3: uninstall/update, browser/Obsidian, icon peers, CI palette checks, screenshots."
+  ],
+  "risks": [
+    "Scope spans 40k+ lines CSS — needs phased waves not one PR.",
+    "Flatpak and GDM paths differ by distro.",
+    "Generator expansion without GTK SCSS source still leaves large hand-maintained CSS."
+  ],
+  "acceptance_criteria_ids": ["AC-1", "AC-2", "AC-3", "AC-4", "AC-5", "AC-6", "AC-7", "AC-8"],
+  "project_scope": ["osaka-theme"]
+}

@@ -1,5 +1,5 @@
 /* Osaka Night — Waybar
- * Palette: docs/osaka-palette.md
+ * Palette: docs/osaka-palette.md (generated from palette/osaka.yaml)
  * Merge into your config: "style": "~/.config/waybar/style.css" or @import from a wrapper.
  */
 
@@ -53,7 +53,7 @@ tooltip label {
 #workspaces button.focused {
   color: @bg_dark;
   background: @emerald;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 #workspaces button.urgent {

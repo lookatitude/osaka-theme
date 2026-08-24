@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# Osaka theme activator — Omarchy-style apply for GNOME (user-level, no root).
+# Copies nothing; assumes ./install.sh already placed themes and wallpapers.
+
+set -euo pipefail
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+THEME_NAME="Osaka-Green-Dark-Compact"
+WALL_UW="$HOME/.local/share/backgrounds/osaka-jade-5120x1440.jpg"
+WALL_16="$HOME/.local/share/backgrounds/osaka-jade-2560x1440.jpg"
+WALL_SRC="$HOME/.local/share/backgrounds/osaka-jade-bg-2.jpg"
+ICON_THEME="Tela-circle-dark"
+CURSOR_THEME="Vimix-dark"
+
+DO_GDM=0
+
+print_status() { echo -e "${GREEN}[✓]${NC} $1"; }
+print_error() { echo -e "${RED}[✗]${NC} $1" >&2; }
+print_info() { echo -e "${YELLOW}[!]${NC} $1"; }
+
+usage() {
+  cat <<EOF
+Usage: $0 [--gdm]
+
+Activate Osaka on this GNOME session (gsettings + wallpaper).
+Run ./install.sh first so themes and wallpapers exist under ~/.
+
+  --gdm    Also run sudo scripts/install-gdm.sh (requires root password)
+  -h       Show this help
+
+GNOME applies one wallpaper with cover cropping on multi-monitor setups.
+This script prefers the 5120×1440 ultrawide asset when present.
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --gdm) DO_GDM=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) print_error "Unknown option: $1"; usage; exit 1 ;;
+  esac
+done
+
+if [[ "$(id -u)" -eq 0 ]]; then
+  print_error "Do not run osaka-theme-set as root (except via --gdm helper)."
+  exit 1
+fi
+
+if ! command -v gsettings >/dev/null 2>&1; then
+  print_error "gsettings not found — is GNOME/glib installed?"
+  exit 1
+fi
+
+# Resolve theme install dir
+THEME_DIR=""
+for d in "$HOME/.themes" "$HOME/.local/share/themes"; do
+  if [[ -d "$d/$THEME_NAME" ]]; then
+    THEME_DIR="$d/$THEME_NAME"
+    break
+  fi
+done
+if [[ -z "$THEME_DIR" ]]; then
+  print_error "Theme not installed. Run: ./install.sh -c gnome,wallpapers"
+  exit 1
+fi
+print_status "Found theme at $THEME_DIR"
+
+gsettings set org.gnome.desktop.interface gtk-theme "$THEME_NAME"
+print_status "gtk-theme → $THEME_NAME"
+
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+print_status "color-scheme → prefer-dark"
+
+# Icon / cursor peers (optional)
+icon_ok=0
+for root in /usr/share/icons "$HOME/.local/share/icons" "$HOME/.icons"; do
+  if [[ -d "$root/$ICON_THEME" ]]; then
+    gsettings set org.gnome.desktop.interface icon-theme "$ICON_THEME"
+    print_status "icon-theme → $ICON_THEME"
+    icon_ok=1
+    break
+  fi
+done
+if (( ! icon_ok )); then
+  print_info "Icon theme $ICON_THEME not found — skip (install Tela-circle-dark for peers)"
+fi
+
+cursor_ok=0
+for root in /usr/share/icons "$HOME/.local/share/icons" "$HOME/.icons"; do
+  if [[ -d "$root/$CURSOR_THEME" ]]; then
+    gsettings set org.gnome.desktop.interface cursor-theme "$CURSOR_THEME"
+    print_status "cursor-theme → $CURSOR_THEME"
+    cursor_ok=1
+    break
+  fi
+done
+if (( ! cursor_ok )); then
+  print_info "Cursor theme $CURSOR_THEME not found — skip (install Vimix-dark for peers)"
+fi
+
+# Wallpaper preference: ultrawide → 16:9 → source
+WALL=""
+for candidate in "$WALL_UW" "$WALL_16" "$WALL_SRC"; do
+  if [[ -f "$candidate" ]]; then
+    WALL="$candidate"
+    break
+  fi
+done
+if [[ -n "$WALL" ]]; then
+  uri="file://$WALL"
+  gsettings set org.gnome.desktop.background picture-uri "$uri"
+  gsettings set org.gnome.desktop.background picture-uri-dark "$uri" 2>/dev/null || true
+  gsettings set org.gnome.desktop.background picture-options 'zoom' 2>/dev/null || true
+  print_status "wallpaper → $WALL"
+else
+  print_info "No Osaka wallpaper under ~/.local/share/backgrounds — run ./install.sh -c wallpapers"
+fi
+
+# User Themes extension (Shell stylesheet)
+if gsettings list-schemas 2>/dev/null | grep -qx 'org.gnome.shell.extensions.user-theme'; then
+  gsettings set org.gnome.shell.extensions.user-theme name "$THEME_NAME"
+  print_status "shell user-theme → $THEME_NAME"
+else
+  print_info "User Themes extension schema missing — enable gnome-shell-extension-user-theme for Shell CSS"
+fi
+
+echo ""
+print_info "GDM greeter is separate (needs sudo). Re-run after gnome-shell upgrades:"
+echo -e "  ${BLUE}sudo $REPO_ROOT/scripts/install-gdm.sh${NC}"
+
+if (( DO_GDM )); then
+  echo ""
+  print_info "Installing GDM theme…"
+  if [[ -x "$REPO_ROOT/scripts/install-gdm.sh" ]]; then
+    sudo "$REPO_ROOT/scripts/install-gdm.sh"
+  else
+    print_error "Missing $REPO_ROOT/scripts/install-gdm.sh"
+    exit 1
+  fi
+fi
+
+echo ""
+print_status "Osaka activated for this GNOME session."
+print_info "Log out / back in if Shell chrome looks stale."

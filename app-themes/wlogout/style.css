@@ -16,7 +16,7 @@ window {
 }
 
 button {
-    border-radius: 14px;
+    border-radius: 4px;
     border: 2px solid @emerald;
     color: @fg_bright;
     background: @surface;

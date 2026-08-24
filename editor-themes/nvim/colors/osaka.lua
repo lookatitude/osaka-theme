@@ -144,6 +144,16 @@ hl("@tag", { fg = p.emerald })
 hl("@tag.attribute", { fg = p.glow })
 hl("@tag.delimiter", { fg = p.fg_muted })
 
+-- Optional UI plugins (groups apply when plugins load; harmless if absent)
+hl("TelescopeNormal", { fg = p.fg_bright, bg = p.bg_dark })
+hl("TelescopeBorder", { fg = p.fg_dark, bg = p.bg_dark })
+hl("TelescopePromptBorder", { fg = p.emerald, bg = p.surface })
+hl("TelescopeSelection", { fg = p.bg_dark, bg = p.emerald })
+hl("TelescopeMatching", { fg = p.emerald, bold = true })
+hl("CmpItemAbbrMatch", { fg = p.emerald, bold = true })
+hl("CmpItemKind", { fg = p.teal })
+hl("CmpItemKindSnippet", { fg = p.glow })
+
 -- Terminal (guicolors)
 local term = {
   p.neutral,

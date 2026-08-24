@@ -1,6 +1,6 @@
-/* Osaka Night — Sway Notification Center
- * Copy to ~/.config/swaync/style.css — restart swaync / swaync-client reload-config
- * Minor tweaks may be needed for your swaync version (inspect GTK inspector if selectors differ).
+/* Osaka Night — Sway Notification Center (GTK4 / current SwayNC)
+ * Default install target: ~/.config/swaync/style.css
+ * See style-gtk3.css if your distro ships an older GTK3-based build.
  */
 
 @define-color bg_dark       #0a1a0f;
@@ -19,7 +19,7 @@
     /* rgba avoids alpha() quirks on some GTK/CSS stacks */
     background: rgba(10, 26, 15, 0.96);
     border: 1px solid @emerald;
-    border-radius: 16px;
+    border-radius: 4px;
     padding: 12px;
 }
 
@@ -41,13 +41,13 @@
 .notification-background {
     background: @surface;
     border: 1px solid rgba(20, 184, 166, 0.35);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 10px;
     margin: 6px 4px;
 }
 
 .notification-default-action {
-    border-radius: 12px;
+    border-radius: 4px;
 }
 
 .notification-content {
@@ -64,7 +64,7 @@
 }
 
 .notification-action {
-    border-radius: 8px;
+    border-radius: 4px;
     color: @bg_dark;
     background: @emerald;
 }
@@ -76,7 +76,7 @@
 .calendar {
     background: @surface;
     color: @fg_bright;
-    border-radius: 12px;
+    border-radius: 4px;
 }
 
 .calendar-header {

@@ -7,6 +7,29 @@
 | `themes/gnome/Osaka-Green-Dark-Compact/` | GTK 2/3/4 + Metacity + GNOME Shell assets installed to `~/.themes/` |
 | `themes/gnome/.../gnome-shell/gnome-shell.css` | Shell stylesheet (**marked generated** in-file; edit here unless you adopt upstream SCSS later) |
 | `docs/osaka-palette.md` | Canonical palette — prefer aligning new CSS with these tokens |
+| `palette/osaka.yaml` | Machine palette (`ui:` + terminal ANSI); regenerate ports with the script below |
+
+## Palette generator
+
+After editing `palette/osaka.yaml`:
+
+```bash
+/usr/bin/python3 scripts/generate-terminal-themes.py   # needs python-yaml
+```
+
+Regenerates Ghostty, Alacritty, Kitty, bat, VS Code workbench colors, Oh My Posh hexes, and Waybar `@define-color` headers. GTK/Shell CSS remain hand-edited (sync `gtk-dark.css` from `gtk.css` after edits).
+
+Activate a live session with `./scripts/osaka-theme-set` (or `./install.sh --activate`).
+
+## GTK palette sync checklist
+
+When editing GTK 3/4 CSS under `themes/gnome/Osaka-Green-Dark-Compact/`:
+
+1. **Named colors** — Keep `@define-color accent_color`, `window_bg_color`, `view_bg_color`, `headerbar_*`, `card_*`, and fg pairs aligned with [`docs/osaka-palette.md`](docs/osaka-palette.md) (Emerald `#2dd4bf`, Background `#152520` / `#0a1a0f`, Surface `#1f3a32`, foreground `#8fd4b4`). Avoid reintroducing Material greens (`#66BB6A`, `#81C995`) or flat `#212121` neutrals in GTK CSS.
+2. **No SCSS in shipped CSS** — Do not leave `:root { $blue_1; … }` or other preprocessor placeholders in `gtk.css`; GTK parses CSS only.
+3. **Ripples and selections** — Accent-tinted `rgba(...)` ripples should use Emerald RGB (`45, 212, 191`), not legacy green RGB.
+4. **Cross-check Shell** — After GTK edits, compare accents against [`gnome-shell/gnome-shell.css`](themes/gnome/Osaka-Green-Dark-Compact/gnome-shell/gnome-shell.css) so apps and Shell feel consistent.
+5. **Verify** — `./scripts/dev-sync.sh`, then `GTK_DEBUG=interactive gtk4-demo` or any GTK4 app with Tweaks theme set to `Osaka-Green-Dark-Compact`.
 
 ## Optimize / tighten the theme
 

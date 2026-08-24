@@ -2,6 +2,8 @@
 
 A minimalist dark green color palette inspired by a traditional Japanese street scene at night, featuring glowing wisteria and warm lantern light.
 
+The canonical hex values used by terminal themes and **bat** are also maintained in [`palette/osaka.yaml`](../palette/osaka.yaml); regenerate shipped configs with `python3 scripts/generate-terminal-themes.py` after editing that file.
+
 ## Color Definitions
 
 ### Base Colors (Dark Backgrounds)

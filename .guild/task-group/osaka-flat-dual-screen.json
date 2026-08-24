@@ -1,0 +1,71 @@
+{
+  "schema_version": "guild.task_group.v1",
+  "id": "TG-osaka-flat-dual-screen",
+  "title": "Osaka flatten + dual-screen polish tasks",
+  "source_goal_id": "G-osaka-flat-dual-screen",
+  "tasks": [
+    {
+      "id": "T-1",
+      "title": "Audit radii and off-palette colors in GTK3/4 + GNOME Shell",
+      "depends_on": [],
+      "validation": [
+        "List of high-radius selectors and off-palette hex/rgba hotspots written or noted for edit.",
+        "Circular widgets that must stay round identified (switch, radio, avatar)."
+      ],
+      "owner": "frontend"
+    },
+    {
+      "id": "T-2",
+      "title": "Flatten decorative border-radius in Shell and GTK themes",
+      "depends_on": ["T-1"],
+      "validation": [
+        "Decorative 10px+/9999px chrome reduced toward 0–4px (AC-2).",
+        "Radios/switches still render as round controls."
+      ],
+      "owner": "frontend"
+    },
+    {
+      "id": "T-3",
+      "title": "Polish accents and icon-adjacent colors to Osaka palette",
+      "depends_on": ["T-1"],
+      "validation": [
+        "No Material #66BB6A-class accents left in Shell theme CSS (AC-3).",
+        "Focus/selection/symbolic colors use emerald/jade/surfaces from docs/osaka-palette.md."
+      ],
+      "owner": "frontend"
+    },
+    {
+      "id": "T-4",
+      "title": "Dual-screen wallpaper and GDM overlay consistency",
+      "depends_on": ["T-2", "T-3"],
+      "validation": [
+        "5120×1440 and 2560×1440 wallpapers present (AC-1).",
+        "themes/gdm overlay matches flattened/polished login look; install-gdm.sh re-runnable (AC-5)."
+      ],
+      "owner": "devops"
+    },
+    {
+      "id": "T-5",
+      "title": "Align rice ports (Waybar, Rofi, SwayNC, Dunst, wlogout) radius/accents",
+      "depends_on": ["T-2", "T-3"],
+      "validation": [
+        "Shared radius/accent tokens updated for flatter Osaka look (AC-4).",
+        "No intentional leftover pill radius in those configs unless required by the component."
+      ],
+      "owner": "frontend"
+    },
+    {
+      "id": "T-6",
+      "title": "Visual QA on DP-3 and DP-4 + optional greeter reinstall",
+      "depends_on": ["T-4", "T-5"],
+      "validation": [
+        "Both monitors checked for wallpaper crop and flatter chrome.",
+        "If GDM changed: gresource lists background + custom-theme; logout preview planned."
+      ],
+      "owner": "qa"
+    }
+  ],
+  "acceptance_criteria_ids": ["AC-1", "AC-2", "AC-3", "AC-4", "AC-5"],
+  "project_scope": ["osaka-theme"],
+  "team_ref": null
+}

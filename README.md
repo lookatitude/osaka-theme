@@ -1,47 +1,80 @@
 # Osaka Theme Package
 
-A complete theme package for GNOME and compatible environments, with a minimalist dark green palette inspired by a traditional Japanese street scene at night.
+Omarchy-style unified theming for **GNOME Shell** — one palette, sharp chrome, and a single activate command — with a minimalist dark green look inspired by a traditional Japanese street scene at night.
+
+Desktop shell stays **GNOME** (not Hyprland). Optional Wayland rice ports (Waybar, Rofi, …) are included for people who already run those tools.
 
 ## Contents
 
 - **GNOME / GTK** — GTK 2/3/4, GNOME Shell, Metacity, Cinnamon, Xfwm assets (`Osaka-Green-Dark-Compact`)
 - **Terminals** — [Ghostty](https://ghostty.org/), [Alacritty](https://github.com/alacritty/alacritty), [Kitty](https://sw.kovidgoyal.net/kitty/), [Oh My Posh](https://ohmyposh.dev/)
-- **Wayland / tiling stack** — [Waybar](https://github.com/Alexays/Waybar), [Rofi](https://github.com/davatorium/rofi) (Wayland build), [Dunst](https://dunst-project.org/), [SwayNC](https://github.com/ErikReider/SwayNotificationCenter), [wlogout](https://github.com/ArtsyMacaw/wlogout)
+- **Wayland rice apps** — [Waybar](https://github.com/Alexays/Waybar), [Rofi](https://github.com/davatorium/rofi) (Wayland build), [Dunst](https://dunst-project.org/), [SwayNC](https://github.com/ErikReider/SwayNotificationCenter), [wlogout](https://github.com/ArtsyMacaw/wlogout)
 - **CLI** — [btop](https://github.com/aristocratos/btop), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [bat](https://github.com/sharkdp/bat), [delta](https://github.com/dandavison/delta)
 - **Editors** — [Neovim](https://neovim.io/) colorscheme, [VS Code](https://code.visualstudio.com/) / [Cursor](https://cursor.com/) color theme (local extension folder)
-- **Wallpapers** — Osaka-themed background(s)
-- **Documentation** — [`docs/osaka-palette.md`](docs/osaka-palette.md), [`docs/REPOSITORY_LAYOUT.md`](docs/REPOSITORY_LAYOUT.md)
+- **Wallpapers** — Dual-screen sized assets (5120×1440 ultrawide + 2560×1440)
+- **Documentation** — [`docs/osaka-palette.md`](docs/osaka-palette.md), [`docs/REPOSITORY_LAYOUT.md`](docs/REPOSITORY_LAYOUT.md), [`docs/osaka-omarchy-gap-analysis.html`](docs/osaka-omarchy-gap-analysis.html)
 
 **Not bundled in git:** font files (see [Fonts](#fonts)). **Optional peers:** the GTK theme’s [`index.theme`](themes/gnome/Osaka-Green-Dark-Compact/index.theme) references **Tela-circle-dark** (icons) and **Vimix-dark** (cursors). Install those separately if you want the suggested look; Osaka does not ship them.
 
-**GDM / login screen:** not automated yet — see [`docs/gdm.md`](docs/gdm.md).
+**GDM / login screen:** opt-in system install — `sudo ./scripts/install-gdm.sh` (see [`docs/gdm.md`](docs/gdm.md)).
 
 ## Development & contributing
 
 - **[DEVELOPMENT.md](DEVELOPMENT.md)** — Edit loop, `dev-sync.sh`, GitHub / fonts notes  
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — How to contribute and add new ports  
+- **[docs/osaka-omarchy-gap-analysis.html](docs/osaka-omarchy-gap-analysis.html)** — Gap audit vs Omarchy-style unified theming on GNOME  
 - **[docs/REPOSITORY_LAYOUT.md](docs/REPOSITORY_LAYOUT.md)** — Folder conventions  
 
 ## Installation
 
-### Quick install
+### Quick install (any GNOME machine)
 
 ```bash
-git clone https://github.com/<you>/osaka-theme.git
+git clone https://github.com/lookatitude/osaka-theme.git
 cd osaka-theme
-chmod +x install.sh
-./install.sh
+chmod +x install.sh scripts/osaka-theme-set scripts/install-gdm.sh
+./install.sh -c gnome,wallpapers --activate
+# optional greeter:
+# sudo ./scripts/install-gdm.sh
 ```
+
+Or copy then activate in two steps:
+
+```bash
+./install.sh
+./scripts/osaka-theme-set
+```
+
+`osaka-theme-set` applies GTK theme, dark color-scheme, wallpaper (prefers `osaka-jade-5120x1440.jpg`), and Shell user-theme when the User Themes extension is available. Pass `--gdm` to also run the greeter installer (sudo).
+
+By default, **`install.sh` backs up** any existing file or directory it would overwrite (same path with suffix `.osaka-backup.YYYYMMDD-HHMMSS`). Set **`OSAKA_INSTALL_FORCE=1`** to skip backups. A version stamp is written to `~/.local/share/osaka-theme/version`. Uninstall user copies with `./install.sh --uninstall` (does not touch the GDM gresource).
+
+**VS Code / Cursor extensions:** backups never live next to the live extension under `extensions/` (that used to register a *second* copy of the same extension id and hide themes). They go under `~/.local/share/osaka-theme/install-backups/` instead; `./install.sh -c vscode` also prunes old `*.osaka-backup.*` folders from `extensions/` and repairs `extensions.json`.
+
+### Flatpak GTK apps
+
+Flatpak sandboxes do not see `~/.themes` by default:
+
+```bash
+flatpak override --user --filesystem=xdg-data/themes:ro
+# and/or force the theme name:
+flatpak override --user --env=GTK_THEME=Osaka-Green-Dark-Compact
+```
+
+Install the theme under `~/.local/share/themes` (or symlink from `~/.themes`) so Flatpak can read it.
 
 ### Install selected components
 
 ```bash
 ./install.sh -c gnome,ghostty
+./install.sh -c gnome,wallpapers --activate
 COMPONENTS=wallpapers,docs ./install.sh
 INSTALL_FONTS=0 ./install.sh          # never copy fonts (e.g. Nerd Fonts already installed)
+OSAKA_INSTALL_FORCE=1 ./install.sh    # overwrite without timestamped backups
+./install.sh --uninstall              # remove tracked user install paths
 ```
 
-See `./install.sh --help` for `COMPONENTS`, `INSTALL_FONTS`, and shortcuts:
+See `./install.sh --help` for `COMPONENTS`, `INSTALL_FONTS`, `OSAKA_INSTALL_FORCE`, `--activate`, and shortcuts:
 
 - **`terminals`** — Ghostty + Alacritty + Oh My Posh  
 - **`rice`** (aliases **`hypr`**, **`wayland`**) — Kitty, Waybar, Rofi, Dunst, SwayNC, wlogout, btop, fastfetch, bat, delta, Neovim, VS Code/Cursor extension  
@@ -49,8 +82,8 @@ See `./install.sh --help` for `COMPONENTS`, `INSTALL_FONTS`, and shortcuts:
 The script installs to **user directories only** (never run as root): GTK themes, everything under `~/.config/…`, wallpapers, docs, and optional VS Code/Cursor extension folders as described in `--help`.
 
 ```bash
-./install.sh -c rice              # Hyprland-oriented bundle only
-./install.sh                      # full package (GNOME + terminals + rice-style extras + fonts if present + wallpapers + docs)
+./install.sh -c rice              # rice app configs only
+./install.sh                      # full package (GNOME + terminals + rice extras + fonts if present + wallpapers + docs)
 ```
 
 ### Fonts
@@ -60,6 +93,10 @@ This repository **does not track** `fonts/` (clone size and licensing). Recommen
 1. Install [Nerd Fonts](https://www.nerdfonts.com/) (e.g. Fira Code, Meslo LGS) via your package manager or upstream archives, **or**
 2. Keep a local `fonts/` directory next to the repo and run `./install.sh` with `INSTALL_FONTS=auto` (default): fonts copy only if `fonts/` exists, **or**
 3. Use a **GitHub Release** asset that bundles fonts, if you publish one.
+
+### Recommended font stack
+
+Ports reference **JetBrainsMono Nerd Font** most often (Waybar, Dunst, Rofi). Good alternatives with the same icon coverage: **Fira Code Nerd Font**, **MesloLGS Nerd Font Mono**, or any [Nerd Fonts](https://www.nerdfonts.com/) variant you prefer—then adjust `font-family` / `font =` lines in those configs if needed.
 
 ### Manual installation
 
@@ -138,7 +175,7 @@ Point each program at the files under `~/.config/…` (see `app-themes/*/README.
 - **bat:** `--theme=Osaka` (theme file installed by `./install.sh -c bat`)  
 - **delta:** include `~/.config/osaka-theme/delta-osaka.gitconfig` and set `delta.features` — see [`cli-themes/delta/README.md`](cli-themes/delta/README.md)  
 - **Neovim:** `colorscheme osaka`  
-- **VS Code / Cursor:** reload window, then choose **Osaka Night** (extension copied to `extensions/osaka-night` when those dirs exist)  
+- **VS Code / Cursor:** **Ctrl+Shift+P** → **Preferences: Color Theme** → **Osaka Night** (Cursor’s Settings “Appearance” may only show Cursor/System; that is separate from the color theme list). Extension installs to `~/.cursor/extensions/osaka-theme.osaka-night-<version>/` — then **Developer: Reload Window** if needed.  
 
 ## Color palette
 

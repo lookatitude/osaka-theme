@@ -1,0 +1,90 @@
+# Canonical machine palette for Osaka Night.
+# Regenerates: terminal-themes/*, cli-themes/bat, vscode workbench colors, oh-my-posh hexes
+# Human narrative: docs/osaka-palette.md
+
+meta:
+  name: Osaka Night
+  description: >-
+    Minimalist dark green palette; terminal uses Background Neutral for panes.
+
+# Core UI (terminals) — hex without leading #
+background: "0a0a0a"
+foreground: "8fd4b4"
+cursor: "2dd4bf"
+selection_background: "2dd4bf"
+selection_foreground: "0a0a0a"
+
+# Alacritty cursor text (separate from selection fg in our port)
+alacritty_cursor_text: "0a0a0a"
+
+# GTK / Shell / editor chrome (Background Dark, not terminal neutral)
+ui:
+  bg_dark: "0a1a0f"
+  bg: "152520"
+  bg_light: "1a2e28"
+  surface: "1f3a32"
+  fg_dark: "2d4a3f"
+  fg: "4a7c6a"
+  fg_light: "6ba68a"
+  fg_bright: "8fd4b4"
+  accent: "2dd4bf"
+  jade: "10b981"
+  teal: "14b8a6"
+  glow: "5eead4"
+  lantern: "f59e0b"
+  lantern_bright: "fbbf24"
+  purple_shadow: "6b2d5c"
+  red_shadow: "7f1d1d"
+  error: "ef4444"
+  warning: "f59e0b"
+  success: "10b981"
+  info: "14b8a6"
+
+# ANSI 0–7 and 8–15 (16 entries each)
+normal:
+  - "0a0a0a"
+  - "ef4444"
+  - "10b981"
+  - "f59e0b"
+  - "14b8a6"
+  - "6b2d5c"
+  - "2dd4bf"
+  - "6ba68a"
+bright:
+  - "1a1a1a"
+  - "f87171"
+  - "34d399"
+  - "fbbf24"
+  - "5eead4"
+  - "a855f7"
+  - "5eead4"
+  - "8fd4b4"
+
+# bat (Sublime / TextMate) — editor chrome + scope rules
+bat:
+  ui:
+    line_highlight: "152520"
+    selection: "1f3a32"
+  rules:
+    - name: Comment
+      scope: comment
+      foreground: "4a7c6a"
+      fontStyle: italic
+    - name: Keyword
+      scope: keyword,storage.type,storage.modifier
+      foreground: "2dd4bf"
+    - name: String
+      scope: string
+      foreground: "10b981"
+    - name: Number
+      scope: constant.numeric
+      foreground: "f59e0b"
+    - name: Function
+      scope: entity.name.function,support.function
+      foreground: "14b8a6"
+    - name: Variable
+      scope: variable,entity.name
+      foreground: "8fd4b4"
+    - name: Invalid
+      scope: invalid
+      foreground: "ef4444"

@@ -1,0 +1,28 @@
+{
+  "schema_version": "guild.goal.v1",
+  "id": "G-osaka-flat-dual-screen",
+  "title": "Flatten Osaka UI and fit dual-screen sizes",
+  "problem": "Osaka still carries heavy border-radius (pills/large rounded chrome) and palette drift in places, while dual-monitor use (5120×1440 primary + 2560×1440 secondary) needs sized backgrounds and consistent greeter/session chrome so the theme does not look stretched, soft, or mismatched across screens.",
+  "outcome": "On this dual-screen setup, backgrounds fit each role (ultrawide GDM/primary, 16:9 secondary), decorative corners are flattened toward a sharp Osaka look, and icon/accent colors align with the canonical palette across GTK, Shell, GDM overlay, and key rice ports.",
+  "validation": [
+    "AC-1: sized wallpapers present and applied for 5120×1440 / 2560×1440 roles; GDM cover crop acceptable on both monitors after logout.",
+    "AC-2: decorative large radii reduced in GTK3/4 + gnome-shell; circular controls that must stay round remain usable.",
+    "AC-3: Shell/GTK accents and symbolic colors match osaka-palette.md; Material leftover greens removed from themed CSS.",
+    "AC-4: Waybar/Rofi/SwayNC/Dunst/wlogout radius or accent tokens updated where they share the look.",
+    "AC-5: Optional GDM gresource reinstall succeeds; --rollback documented and available."
+  ],
+  "execution": [
+    "Inventory large border-radius and off-palette colors in gnome-shell.css and gtk-3/4 stylesheets.",
+    "Flatten decorative radii (panels, menus, dialogs, entries, cards) to 0–4px; preserve required circular widgets.",
+    "Polish accent/icon-adjacent colors to emerald/jade and Osaka surfaces.",
+    "Confirm dual-screen wallpaper assets; wire session wallpaper guidance; refresh GDM overlay if Shell login CSS changes.",
+    "Align rice port radius/accent tokens; re-run install-gdm.sh if greeter assets changed; visual QA on both monitors."
+  ],
+  "risks": [
+    "Broad radius replace breaks switches/radios/avatars.",
+    "Generated GTK CSS volume makes incomplete edits or regressions likely without visual QA.",
+    "GDM gresource overwritten on package upgrade."
+  ],
+  "acceptance_criteria_ids": ["AC-1", "AC-2", "AC-3", "AC-4", "AC-5", "AC-6", "AC-7", "AC-8"],
+  "project_scope": ["osaka-theme"]
+}
